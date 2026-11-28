@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0] - 2026-11-28
+
+### Added
+- update HEDNO metering
+- Add new UI - UX Design
+- Add M3 Material Design 3 CSS
+- Add Charts - Stats  Alpine JS
+- Fix records metering
+
 ## [1.1] – 2026-07-22
 
 ### Added
