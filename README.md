@@ -1,5 +1,5 @@
 # Electricity Metrics Dashboard
-# V. 1.1
+# V. 2.0
 
 # App
 EMD | Electricity Metrics Dashboard
@@ -24,24 +24,23 @@ please <a href="https://hauhet.co/contact/" rel="noopener">contact us.</a>
    * acknowledgement
 
 
-![App](images/emd1.jpg) 
+![App](images/Pro-emd.png) 
 
 
 # Technology
  * PHP
+ * Alpine JS
  * JavaScript
- * jQuery
- * Materialize CSS
+ * Material Design 3 CSS
  * mySQL
 
 # Requirements
- * Windows 7/8/10/11
- * x64 (64-bit or x32 (32-bit)
- * RAM 4GB
- * Hard Disc Space 500MB
+ * PHP 8
+ * mySQL
+ * Hard Disc Space 50MB
 
 
 
 ### Copyright
 
-HauHet plc. © 2023-2026. All Rights Reserved. [HauHet plc.](https://hauhet.co/)
+HauHet plc. © 2023-2027. All Rights Reserved. [HauHet plc.](https://hauhet.co/)
