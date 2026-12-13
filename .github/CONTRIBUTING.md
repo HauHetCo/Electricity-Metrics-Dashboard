@@ -1,4 +1,4 @@
-# Contributing to Weather-AI
+# Contributing to EMD
 
 Contributions are **welcome** via Pull Requests on [GitHub](https://github.com/HauHetCo/Electricity-Metrics-Dashboard).
 
