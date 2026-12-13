@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1] – 2026-12-12
+
+### Added
+- Add new UI – UX Design
+- Add Electricity Bill Estimator
+- Add Account settings – Manage your account
+- Add BaseCoat CSS Framework
+- Add module Cache
+- Update Charts – Stats Alpine JS
+- Fix records metering
+- Fix bugs core AI
+
 ## [2.0] - 2026-11-28
 
 ### Added
