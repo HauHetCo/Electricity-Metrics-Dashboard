@@ -48,8 +48,8 @@ please <a href="https://hauhet.co/contact/" rel="noopener">contact us.</a>
  * PHP
  * Alpine JS
  * JavaScript
- * Material Design 3 CSS
- * BaseCoat hadcn/ui Framework
+ * AI
+ * BaseCoat shadcn/ui Framework
  * mySQL
 
 # Requirements
