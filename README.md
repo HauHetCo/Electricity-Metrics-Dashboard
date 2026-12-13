@@ -1,5 +1,5 @@
 # Electricity Metrics Dashboard
-# V. 2.0
+# V. 2.1
 
 # App
 EMD | Electricity Metrics Dashboard
@@ -41,7 +41,7 @@ please <a href="https://hauhet.co/contact/" rel="noopener">contact us.</a>
 
 
 
-![App](images/Pro-emd.png) 
+![App](images/EMDPro.png) 
 
 
 # Technology
@@ -49,6 +49,7 @@ please <a href="https://hauhet.co/contact/" rel="noopener">contact us.</a>
  * Alpine JS
  * JavaScript
  * Material Design 3 CSS
+ * BaseCoat hadcn/ui Framework
  * mySQL
 
 # Requirements
