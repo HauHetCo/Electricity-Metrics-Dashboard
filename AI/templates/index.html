@@ -2,52 +2,125 @@
 <html lang="el">
 <head>
     <meta charset="UTF-8">
-    <title>EMD - Διαχείριση Δεδομένων</title>
+    <title>EMD - Consumption Overview</title>
     <style>
-        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
-        form.add-form { display: flex; gap: 10px; margin-bottom: 30px; }
-        input { padding: 8px; flex: 1; }
-        button { padding: 8px 16px; cursor: pointer; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
-        th { background-color: #f4f4f4; }
-        .btn-del { background-color: #e74c3c; color: white; border: none; }
+        body { font-family: sans-serif; max-width: 950px; margin: 30px auto; padding: 0 20px; color: #222; }
+        .card { border: 1px solid #ddd; border-radius: 6px; padding: 20px; margin-bottom: 25px; background: #fafafa; }
+        .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        input, select, button { padding: 8px 12px; font-size: 14px; }
+        button { background: #2c3e50; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-del { background: #e74c3c; padding: 5px 10px; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0; }
+        .kpi { background: white; border: 1px solid #ddd; padding: 15px; border-radius: 6px; text-align: center; }
+        .kpi h3 { margin: 0 0 8px 0; font-size: 13px; color: #666; }
+        .kpi p { margin: 0; font-size: 20px; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { border: 1px solid #ddd; padding: 9px; text-align: center; }
+        th { background: #f0f2f5; }
+        .badge-actual { background: #d4edda; color: #155724; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+        .badge-forecast { background: #fff3cd; color: #856404; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+        .tabs { margin-bottom: 15px; }
+        .tabs a { display: inline-block; padding: 8px 14px; margin-right: 5px; text-decoration: none; border: 1px solid #ccc; border-radius: 4px; color: #333; }
+        .tabs a.active { background: #2c3e50; color: white; border-color: #2c3e50; }
     </style>
 </head>
 <body>
-    <h1>EMD - Διαχείριση Δεδομένων</h1>
+    <h1>EMD — 1. Consumption Overview</h1>
 
-    <form class="add-form" action="/add" method="POST">
-        <input type="text" name="title" placeholder="Τίτλος εγγραφής..." required>
-        <input type="text" name="description" placeholder="Περιγραφή...">
-        <button type="submit">Προσθήκη</button>
-    </form>
+    <!-- Φόρμα Καταχώρησης -->
+    <div class="card">
+        <h3>Καταχώρηση / Ενημέρωση Κατανάλωσης</h3>
+        <form class="form-row" action="/add" method="POST">
+            <input type="number" name="year" value="{{ selected_year or 2026 }}" min="2000" max="2100" required placeholder="Έτος">
+            <select name="month" required>
+                {% for name in month_names %}
+                <option value="{{ loop.index }}">{{ loop.index }} - {{ name }}</option>
+                {% endfor %}
+            </select>
+            <input type="number" step="0.01" name="consumption" placeholder="Κατανάλωση (π.χ. 450.50)" required>
+            <button type="submit">Αποθήκευση</button>
+        </form>
+    </div>
 
+    <!-- Επισκόπηση & Πρόβλεψη -->
+    {% if active_overview %}
+    <div class="card">
+        <div class="tabs">
+            <strong>Έτος: </strong>
+            {% for yr in overview_data.keys() %}
+            <a href="/?year={{ yr }}" class="{{ 'active' if yr == selected_year else '' }}">{{ yr }}</a>
+            {% endfor %}
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi">
+                <h3>Πραγματική Κατανάλωση ({{ active_overview.recordedMonthsCount }}/12 μήνες)</h3>
+                <p>{{ active_overview.actualTotal }}</p>
+            </div>
+            <div class="kpi">
+                <h3>Υπόλοιπη Πρόβλεψη</h3>
+                <p>{{ active_overview.remainingForecast }}</p>
+            </div>
+            <div class="kpi">
+                <h3>Εκτιμώμενο Σύνολο Έτους</h3>
+                <p>{{ active_overview.projectedYearTotal }}</p>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Μήνας</th>
+                    <th>Πραγματική (Actual)</th>
+                    <th>Πρόβλεψη (Forecast)</th>
+                    <th>Κατάσταση</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in active_overview.months %}
+                <tr>
+                    <td><strong>{{ m.month }}</strong></td>
+                    <td>{{ m.actual if m.actual is not none else '-' }}</td>
+                    <td>{{ m.forecast if m.forecast is not none else '-' }}</td>
+                    <td>
+                        {% if m.isForecast %}
+                        <span class="badge-forecast">Πρόβλεψη</span>
+                        {% else %}
+                        <span class="badge-actual">Καταχωρημένο</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    <!-- Ιστορικό Εγγραφών MySQL -->
+    <h3>Καταχωρημένα Δεδομένα (MySQL)</h3>
     <table>
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Τίτλος</th>
-                <th>Περιγραφή</th>
+                <th>Έτος</th>
+                <th>Μήνας</th>
+                <th>Κατανάλωση</th>
                 <th>Ενέργεια</th>
             </tr>
         </thead>
         <tbody>
-            {% for record in records %}
+            {% for r in records %}
             <tr>
-                <td>{{ record.id }}</td>
-                <td>{{ record.title }}</td>
-                <td>{{ record.description }}</td>
+                <td>{{ r.year }}</td>
+                <td>{{ month_names[r.month - 1] }}</td>
+                <td>{{ r.consumption }}</td>
                 <td>
-                    <form action="/delete/{{ record.id }}" method="POST" style="margin:0;">
+                    <form action="/delete/{{ r.id }}" method="POST" style="margin:0;">
                         <button type="submit" class="btn-del">Διαγραφή</button>
                     </form>
                 </td>
             </tr>
             {% else %}
-            <tr>
-                <td colspan="4" style="text-align:center;">Δεν υπάρχουν καταχωρημένα δεδομένα.</td>
-            </tr>
+            <tr><td colspan="4">Δεν υπάρχουν καταχωρήσεις στη βάση.</td></tr>
             {% endfor %}
         </tbody>
     </table>
