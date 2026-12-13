@@ -1,19 +1,21 @@
 # Electricity Metrics Dashboard
 # V. 2.1
 
-# EMD Web App
+markdown
+# EMD - Σύστημα Διαχείρισης Δεδομένων
 
-Web εφαρμογή γραμμένη σε Python με χρήση του Flask framework.
+Web εφαρμογή σε Python (Flask) με σύνδεση σε βάση δεδομένων MySQL.
 
-## Εκτέλεση στο GitHub Codespaces (Terminal)
+## Εκτέλεση στο GitHub Codespaces
 
-1. Ανοίξτε το repository στο GitHub, πατήστε **Code** -> **Codespaces** -> **Create codespace on main**.
-2. Στο terminal που θα ανοίξει κάτω, εγκαταστήστε τις βιβλιοθήκες:
+1. Ανοίξτε το repository στο GitHub -> **Code** -> **Codespaces** -> **Create codespace on main**.
+2. Μόλις ανοίξει το terminal, ξεκινήστε την υπηρεσία της MySQL και δημιουργήστε τη βάση δεδομένων `emd_db`:
    ```bash
-   pip install -r requirements.txt
+   mysql.server start
+   mysql -u root -e "CREATE DATABASE IF NOT EXISTS emd_db;"
    ```
-3. Τρέξτε την εφαρμογή:
+3. Εκκινήστε την εφαρμογή:
    ```bash
    python app.py
    ```
-4. Πατήστε στο αναδυόμενο παράθυρο **"Open in Browser"** (ή στην καρτέλα **Ports** -> port **5000**) για να δείτε τη σελίδα.
+4. Ανοίξτε τη διεύθυνση του **Port 5000** από το αναδυόμενο παράθυρο.
