@@ -1,0 +1,9 @@
+{
+  "name": "EMD Python & MySQL",
+  "image": "https://microsoft.com",
+  "features": {
+    "ghcr.io/devcontainers-contrib/features/mysql-homebrew:1": {}
+  },
+  "postCreateCommand": "pip install -r requirements.txt",
+  "forwardPorts": [5000, 3306]
+}
