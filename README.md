@@ -1,4 +1,4 @@
-# EMD Electricity Metrics Dashboard | SaaS Web App
+# EMD | SaaS Web App
 # V. 2.1
 
 # App 
@@ -62,6 +62,10 @@ please <a href="https://hauhet.app" rel="noopener"> instant preview.</a>
  * Hard Disc Space 50MB
 
 
+# Claude Sonnet 5.5
+
+## Privacy safeguards
+We have implemented several safeguards to protect your data, including limited retention periods for sensitive information, restricted access to user session data, and clear policies against using feedback for model training.
 
 ### Copyright
 
