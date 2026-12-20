@@ -1,4 +1,4 @@
-# Electricity Metrics Dashboard
+# EMD | Electricity Metrics Dashboard | SaaS  Web App
 # V. 2.1
 
 markdown
@@ -19,3 +19,9 @@ Web εφαρμογή σε Python (Flask) με σύνδεση σε βάση δε�
    python app.py
    ```
 4. Ανοίξτε τη διεύθυνση του **Port 5000** από το αναδυόμενο παράθυρο.
+
+
+# Claude Sonnet 5.5
+
+## Privacy safeguards
+We have implemented several safeguards to protect your data, including limited retention periods for sensitive information, restricted access to user session data, and clear policies against using feedback for model training.
