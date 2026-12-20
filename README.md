@@ -1,6 +1,7 @@
 # EMD Electricity Metrics Dashboard | SaaS Web App
 # V. 2.1
 
+[![GitHub Release](https://img.shields.io/github/release/tterb/PlayMusic.svg?style=flat)](https://github.com/HauHetCo/Electricity-Metrics-Dashboard/releases) 
 # App 
 EMD | Electricity Metrics Dashboard | SaaS Web App
 
