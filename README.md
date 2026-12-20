@@ -1,8 +1,8 @@
-# Electricity Metrics Dashboard
+# EMD Electricity Metrics Dashboard | SaaS Web App
 # V. 2.1
 
-# App
-EMD | Electricity Metrics Dashboard
+# App 
+EMD | Electricity Metrics Dashboard | SaaS Web App
 
 An application that allows you to register your electricity meter readings every month. With this application you can check for any exclusions in the current HEDNO metering. There is a possibility for dual-zone Day – Night meters. Calculates current month previous month and annual total electricity consumption.
 
