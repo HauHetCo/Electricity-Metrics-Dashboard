@@ -1,9 +1,27 @@
-RewriteEngine On
+# 1. Απενεργοποίηση Directory Listing (εμφάνιση λίστας αρχείων)
+Options -Indexes
+
+# 2. Σελίδα σφάλματος 404
 ErrorDocument 404 /404.php
 
+# 3. Όριο μνήμης PHP
 <IfModule mod_php8.c>
     php_value memory_limit 512M
 </IfModule>
+
+# 4. Κλείδωμα ευαίσθητων & κρυφών αρχείων (db.php, .env, .sql, .git κ.λπ.)
+<FilesMatch "(^db\.php$|^\.|\.(env|git|sql|log|bak|sh|json|lock)$)">
+    Require all denied
+</FilesMatch>
+
+# 5. Δρομολόγηση Γλωσσών (URL Routing)
+RewriteEngine On
+
+# Αν το URL ξεκινάει με κωδικό γλώσσας (en, el, fr, es, de, he)
+RewriteRule ^(en|el|fr|es|de|he)/?$ index.php?lang=$1 [L,QSA]
+
+# Αν είναι το root (hauhet.app), φόρτωσε τα Αγγλικά ως default
+RewriteRule ^$ index.php?lang=en [L,QSA]
 
 ## Cache ##
 <ifModule mod_gzip.c>
