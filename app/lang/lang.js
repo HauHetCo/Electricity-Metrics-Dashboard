@@ -1,17 +1,29 @@
+/*
+ * EMD v2.1 – interface translations and language switcher.
+ * Loaded with <script defer src="lang/lang.js"> on every public page.
+ * Each page sets <body data-page="..."> (home is the default).
+ * Keys are identical across languages; a missing key falls back to English.
+ */
 document.addEventListener('DOMContentLoaded', function () {
+    'use strict';
+
     const translations = {
         en: {
+            "meta.title": "EMD | Day & Night Electricity Meter & kWh Tracker",
+            "meta.description": "Track your Day & Night electricity meter readings in 30 seconds. Calculate monthly kWh usage, spot billing overcharges, and export PDF reports.",
+            "meta.keywords": "electricity meter tracker, day night kwh calculator, dual tariff meter reading, energy consumption dashboard",
+            "nav.login": "Login",
+            "nav.dashboard": "Dashboard",
             "cookie.title": "We value your privacy",
             "cookie.text": "We use cookies for anonymous analytics to improve EMD. Non-essential cookies are set only if you accept.",
             "cookie.accept": "Accept",
             "cookie.reject": "Reject",
             "cookie.policy": "Cookie Policy",
-            "cookie.settings": "Cookie settings",
             "hero.badge": "Smart Dual-Zone Energy Monitoring",
             "hero.title": "Track & Analyze Your Electricity Consumption",
             "hero.description": "Register your monthly Day & Night meter readings, detect billing discrepancies, and visualize your monthly and yearly kWh usage in a clean Material dashboard.",
             "hero.dashboard": "Go to Dashboard",
-            "hero.demo": "Try Live Demo",
+            "hero.register": "Register Free",
             "hero.signin": "Sign In to Dashboard",
             "why.title": "Why EMD",
             "why.item1": "See what you are actually consuming. Automatic calculation of monthly kWh usage, for both Day and Night meter readings.",
@@ -24,188 +36,31 @@ document.addEventListener('DOMContentLoaded', function () {
             "how.step2": "Instantly view your kWh usage and charts.",
             "how.step3": "Check your bill and identify any discrepancies.",
             "how.step4": "Export your report.",
-			
-			"providers.badge": "Electricity Providers",
-            "providers.title": "Find the right provider",
-            "providers.description": "Select a provider from the list and fill in your details to express your interest.",
-            "providers.cta": "Find the right provider",
-			
-			"provider.meta.title": "Electricity Providers | EMD - Electricity Metrics Dashboard",
-            "providers.badge": "Electricity Providers",
-            "providers.title": "Find the right provider",
-            "providers.description": "Select a provider from the list and fill in your details to express your interest.",
-            "providers.cta": "Find the right provider",
-
-            "provider.list.dei": "PPC (ΔΕΗ)",
-            "provider.list.heron": "Heron",
-            "provider.list.protergia": "Protergia",
-            "provider.list.elpedison": "Elpedison",
-            "provider.list.volton": "Volton",
-            "provider.list.other": "Other provider",
-
-            "provider.err.provider": "Please select a provider from the list.",
-            "provider.err.name": "Full name is required.",
-            "provider.err.email": "Please enter a valid email address.",
-            "provider.err.phone": "The phone number is not valid.",
-
-            "provider.alert.successTitle": "Thank you!",
-            "provider.alert.successText": "Your interest request has been sent successfully. We will contact you shortly.",
-            "provider.alert.fixErrors": "Please fix the following:",
-            "provider.alert.errorTitle": "Something went wrong.",
-            "provider.alert.errorText": "Please try again later.",
-
-            "provider.selector.title": "Select Provider",
-            "provider.selector.label": "Electricity provider",
-            "provider.selector.placeholder": "-- Select a provider --",
-            "provider.selector.hint": "The form will appear once you select a provider.",
-
-            "provider.form.title": "Express interest for",
-            "provider.form.name": "Full Name",
-            "provider.form.email": "Email",
-            "provider.form.phone": "Phone",
-            "provider.form.area": "Area / Municipality",
-            "provider.form.consumption": "Average monthly consumption (kWh)",
-            "provider.form.message": "Message (optional)",
-            "provider.form.submit": "Submit",
-
             "footer.rights": "All rights reserved.",
-            "links.legal": "Legal",
-            "links.privacy": "Privacy Policy",
-            "links.vulnerability": "Vulnerability Reporting Policy",
-            "links.cookies": "Cookie Policy",
-            "links.product": "Product",
-            "links.pricing": "Pricing",
-            "links.demo": "Live Demo",
-            "links.login": "Login",
-            "links.support": "Support",
-            "links.faq": "FAQ",
-            "links.contact": "Contact Us",
-
             "feature.day.title": "Day & Night Metering",
             "feature.day.text": "Full support for dual-zone meters with automatic calculation of kWh differences between readings.",
             "feature.analytics.title": "Interactive Analytics",
             "feature.analytics.text": "Compare monthly and annual electricity consumption with responsive Material charts and averages.",
             "feature.pdf.title": "Instant PDF Reports",
-            "feature.pdf.text": "Export your complete meter reading history into clean, printable PDF reports with one click.",
-
-            "pricing.title": "Choose your package for EMD v2.1",
-            "pricing.description": "Explore the live demo with sample data or unlock full lifetime access for your real meters with a single one-time payment.",
-
-            "demo.title": "Demo",
-            "demo.description": "Try EMD v2.1 and easily monitor your home's electricity consumption before you buy.",
-            "demo.priceNote": "/ instant preview",
-            "demo.button": "Try Free Demo",
-            "demo.includes": "Includes:",
-            "demo.feature1": "Day & Night metering registration (Bi-zonal tariff)",
-            "demo.feature2": "Automatic calculation of kWh difference per month",
-            "demo.feature3": "Basic monthly consumption charts",
-            "demo.feature4": "Management of up to 1 flow meter",
-            "demo.feature5": "Measurement history up to 24 months",
-
-            "pro.badge": "Full Version • Lifetime",
-            "pro.title": "Pro",
-            "pro.description": "Comprehensive consumption control, billing deviation detection, and PDF reports for individuals & professionals.",
-            "pro.priceNote": "/ One-Time Payment lifetime",
-            "pro.paymentNote": "Secure checkout via Stripe. No recurring fees.",
-            "pro.button": "Get PRO Lifetime — €10",
-            "pro.includes": "All the features of the Demo, plus:",
-            "pro.feature1": "Identification of billing discrepancies & overcharges",
-            "pro.feature2": "Interactive analytical charts (Monthly & Yearly comparison)",
-            "pro.feature3": "AI Estimated consumption forecast",
-            "pro.feature4": "Export printable PDF & CSV reports with 1 click",
-            "pro.feature5": "Unlimited kWh entry & measurement history",
-            "pro.feature6": "All future updates & priority technical support included",
-
-            "payment.secure": "Secure payment with:",
-            "footer.rights": "All rights reserved.",
-			
-			"links.legal": "Legal",
-            "links.privacy": "Privacy Policy",
-            "links.vulnerability": "Vulnerability Reporting Policy",
-            "links.cookies": "Cookie Policy",
-
-            "links.product": "Product",
-            "links.pricing": "Pricing",
-            "links.demo": "Live Demo",
-            "links.login": "Login",
-
-            "links.support": "Support",
-            "links.faq": "FAQ",
-            "links.contact": "Contact Us",
-
-            "faq.badge": "Help Center & Documentation",
-            "faq.title": "Frequently Asked Questions",
-            "faq.description": "Everything you need to know about EMD, dual-zone Day & Night metering, AI consumption forecasts, billing discrepancy checks, and Lifetime PRO access.",
-            "faq.q1.title": "What is EMD  and how does it work?",
-            "faq.q1.answer": "EMD (Electricity Metrics Dashboard) is a smart energy monitoring web application built with a clean Material interface. You simply enter your monthly meter readings, and the system automatically calculates your kWh consumption differences, tracks monthly and yearly trends, and helps you maintain full control over your electricity usage.",
-            "faq.q2.title": "Does it support Day & Night (bi-zonal) electricity meters?",
-            "faq.q2.answer": "Yes. Both the Free Demo and the PRO version offer full support for dual-zone (Day & Night) tariffs, automatically separating and calculating kWh consumption for each zone between consecutive readings.",
-            "faq.q3.title": "How does billing discrepancy and overcharge detection work?",
-            "faq.q3.answer": "In the PRO version, EMD compares your actual recorded kWh usage against expected consumption patterns and billed figures. This makes it easy to spot unusual spikes, estimated bill errors, or potential overcharges from your electricity provider immediately.",
-            "faq.q4.title": "What is the AI Estimated Consumption Forecast?",
-            "faq.q4.answer": "Available in the PRO plan, the AI forecasting engine analyzes your historical monthly and seasonal kWh data to project your upcoming electricity consumption, helping you plan ahead and avoid unexpected utility bills.",
-            "faq.q5.title": "Can I export my readings and analytics to PDF or CSV?",
-            "faq.q5.answer": "Yes. With one click in the PRO dashboard, you can export your complete meter reading history and analytical summaries into clean, printable PDF reports or raw CSV files for accounting, tax records, or personal archiving.",
-            "faq.q6.title": "What is the difference between the Free Demo and the PRO version?",
-            "faq.q6.answer": "The Free Demo (€0) lets you preview Day & Night metering, automatic monthly kWh calculation, basic charts, 1 flow meter, and up to 24 months of history. The PRO version unlocks unlimited kWh entries & history, billing discrepancy detection, interactive Monthly & Yearly comparison charts, AI consumption forecasts, 1-click PDF & CSV exports, and all future updates with priority support.",
-            "faq.q7.title": "Is the PRO plan a subscription or a one-time payment?",
-            "faq.q7.answer": "It is a single one-time payment of €10 for lifetime access. There are no monthly or annual recurring fees, and all future updates to EMD are included at no extra cost.",
-            "faq.q8.title": "How are payments processed and is my data secure?",
-            "faq.q8.answer": "All checkout transactions are securely processed via Stripe—we never store your credit card details. Your account and meter data are protected in accordance with our strict Privacy and Vulnerability Reporting Policies.",
-            "faq.cta.title": "Ready to take control of your electricity consumption?",
-            "faq.cta.description": "Test the live demo for free or unlock lifetime PRO access today.",
-
-            "aff.badge": "Affiliate Program",
-            "aff.title": "Bring new users to EMD and earn €5 for every sign-up",
-            "aff.description": "Our partner program pays you 50% of the app's €10 value for every new sign-up you bring.",
-            "aff.cta1": "Get your code",
-            "aff.cta2": "How it works",
-            "aff.figure": "€5",
-            "aff.figureNote": "per new sign-up",
-            "aff.barPartner": "You €5",
-            "aff.barRest": "EMD €5",
-            "aff.barLegend": "App value: €10",
-            "aff.how.title": "How it works",
-            "aff.how.intro": "Three simple steps, clear invoicing, and instant account activation.",
-            "aff.step1.title": "Partner up & find a customer",
-            "aff.step1.text": "Contact us to join the partner program (available for registered businesses/freelancers). Find a customer who wants EMD—they pay you the full €10 retail price, and you issue their receipt/invoice.",
-            "aff.step2.title": "Pay €5 & get your activation code",
-            "aff.step2.text": "Request a license from us. We issue a €5 B2B invoice (via Xolo Go, 0% VAT Reverse Charge for valid EU VAT numbers). Once paid, we send you a unique 100% discount code.",
-            "aff.step3.title": "Activate your customer's account",
-            "aff.step3.text": "Go to our checkout page, enter your customer's details, and apply your unique code. The checkout total drops to €0, and your customer's EMD account is created immediately.",
-            "aff.calc.title": "Calculate your earnings",
-            "aff.calc.intro": "Move the slider to see what you could earn with different numbers of sign-ups.",
-            "aff.calc.label": "New sign-ups:",
-            "aff.calc.note": "Earnings from",
-            "aff.calc.note2": "sign-ups at €5 each.",
-            "aff.faq.title": "Affiliate FAQ",
-            "aff.q0.title": "Who can join the Affiliate Program?",
-            "aff.q0.answer": "Registered businesses and freelancers with a valid tax/VAT ID who can issue an invoice/receipt of €10 to their end customers.",
-            "aff.q1.title": "What counts as a sign-up?",
-            "aff.q1.answer": "A new EMD account created through our checkout page using a unique 100% activation code issued after a €5 partner invoice payment.",
-            "aff.q2.title": "How do I get my activation code?",
-            "aff.q2.answer": "Contact us with your business details (and EU VAT number, if applicable) to request one or more licenses. As soon as the €5/license invoice is settled, you receive your unique code(s).",
-            "aff.q3.title": "Do I receive money from you?",
-            "aff.q3.answer": "No. You collect €10 directly from your customer, pay €5 to us via invoice, and keep the remaining €5 as your profit.",
-            "aff.q4.title": "Can I use a code for my own account?",
-            "aff.q4.answer": "No. Partner codes are strictly for registering new end customers.",
-            "aff.cta.title": "Start today. Contact us to get your code.",
-            "aff.cta.button": "Contact us",
-            "links.affiliate": "Affiliate Program"
+            "feature.pdf.text": "Export your complete meter reading history into clean, printable PDF reports with one click."
         },
 
         el: {
+            "meta.title": "EMD | Υπολογισμός Κατανάλωσης Ρεύματος & Νυχτερινού (kWh)",
+            "meta.description": "Καταχώρησε τις ενδείξεις ημέρας και νύχτας του μετρητή σου σε 30 δευτερόλεπτα. Υπολόγισε τις kWh, εντόπισε λάθη στους λογαριασμούς και κατέβασε PDF.",
+            "meta.keywords": "υπολογισμός ρεύματος, νυχτερινό ρεύμα kwh, μέτρηση ρολογιού δεη, έλεγχος λογαριασμού ρεύματος",
+            "nav.login": "Σύνδεση",
+            "nav.dashboard": "Dashboard",
             "cookie.title": "Σεβόμαστε το απόρρητό σας",
             "cookie.text": "Χρησιμοποιούμε cookies ανώνυμων αναλυτικών στοιχείων για τη βελτίωση της EMD. Τα μη απαραίτητα cookies ενεργοποιούνται μόνο αν τα αποδεχτείτε.",
             "cookie.accept": "Αποδοχή",
             "cookie.reject": "Απόρριψη",
             "cookie.policy": "Πολιτική Cookies",
-            "cookie.settings": "Ρυθμίσεις cookies",
             "hero.badge": "Έξυπνη παρακολούθηση ενέργειας δύο ζωνών",
             "hero.title": "Καταγράψτε & αναλύστε την κατανάλωση ρεύματος",
             "hero.description": "Καταγράψτε τις μηνιαίες ενδείξεις ημέρας και νύχτας, εντοπίστε αποκλίσεις στο λογαριασμό και δείτε την μηνιαία και ετήσια κατανάλωση kWh σε ένα καθαρό dashboard.",
             "hero.dashboard": "Μετάβαση στο Dashboard",
-            "hero.demo": "Δοκιμάστε το Live Demo",
+            "hero.register": "Δωρεάν Εγγραφή",
             "hero.signin": "Σύνδεση στο Dashboard",
             "why.title": "Γιατί EMD",
             "why.item1": "Δείτε τι πραγματικά καταναλώνετε. Αυτόματος υπολογισμός της μηνιαίας κατανάλωσης σε kWh, για τις μετρήσεις Ημέρας και Νύχτας.",
@@ -218,188 +73,31 @@ document.addEventListener('DOMContentLoaded', function () {
             "how.step2": "Δείτε αμέσως την κατανάλωσή σας σε kWh και τα γραφήματα.",
             "how.step3": "Ελέγξτε τον λογαριασμό σας και εντοπίστε τυχόν αποκλίσεις.",
             "how.step4": "Εξάγετε την αναφορά σας.",
-			
-			"providers.badge": "Πάροχοι Ηλεκτρικής Ενέργειας",
-            "providers.title": "Βρείτε τον κατάλληλο πάροχο",
-            "providers.description": "Επιλέξτε πάροχο από τη λίστα και συμπληρώστε τα στοιχεία σας για να εκδηλώσετε ενδιαφέρον.",
-            "providers.cta": "Βρείτε τον κατάλληλο πάροχο",
-			
-		    "provider.meta.title": "Πάροχοι Ηλεκτρικής Ενέργειας | EMD - Electricity Metrics Dashboard",
-            "providers.badge": "Πάροχοι Ηλεκτρικής Ενέργειας",
-            "providers.title": "Βρείτε τον κατάλληλο πάροχο",
-            "providers.description": "Επιλέξτε πάροχο από τη λίστα και συμπληρώστε τα στοιχεία σας για να εκδηλώσετε ενδιαφέρον.",
-            "providers.cta": "Βρείτε τον κατάλληλο πάροχο",
-
-            "provider.list.dei": "ΔΕΗ",
-            "provider.list.heron": "Heron",
-            "provider.list.protergia": "Protergia",
-            "provider.list.elpedison": "Elpedison",
-            "provider.list.volton": "Volton",
-            "provider.list.other": "Άλλος πάροχος",
-
-            "provider.err.provider": "Παρακαλώ επιλέξτε έναν πάροχο από τη λίστα.",
-            "provider.err.name": "Το ονοματεπώνυμο είναι υποχρεωτικό.",
-            "provider.err.email": "Εισάγετε έγκυρο email.",
-            "provider.err.phone": "Ο τηλεφωνικός αριθμός δεν είναι έγκυρος.",
-
-            "provider.alert.successTitle": "Ευχαριστούμε!",
-            "provider.alert.successText": "Η αίτηση ενδιαφέροντός σας στάλθηκε επιτυχώς. Θα επικοινωνήσουμε μαζί σας σύντομα.",
-            "provider.alert.fixErrors": "Διορθώστε τα παρακάτω:",
-            "provider.alert.errorTitle": "Κάτι πήγε στραβά.",
-            "provider.alert.errorText": "Παρακαλώ δοκιμάστε ξανά αργότερα.",
-
-            "provider.selector.title": "Επιλογή παρόχου",
-            "provider.selector.label": "Πάροχος ηλεκτρικής ενέργειας",
-            "provider.selector.placeholder": "-- Επιλέξτε πάροχο --",
-            "provider.selector.hint": "Η φόρμα εμφανίζεται μόλις επιλέξετε πάροχο.",
-
-            "provider.form.title": "Εκδήλωση ενδιαφέροντος για",
-            "provider.form.name": "Ονοματεπώνυμο",
-            "provider.form.email": "Email",
-            "provider.form.phone": "Τηλέφωνο",
-            "provider.form.area": "Περιοχή / Δήμος",
-            "provider.form.consumption": "Μέση μηνιαία κατανάλωση (kWh)",
-            "provider.form.message": "Μήνυμα (προαιρετικό)",
-            "provider.form.submit": "Αποστολή",
-
             "footer.rights": "Με επιφύλαξη παντός δικαιώματος.",
-            "links.legal": "Νομικά",
-            "links.privacy": "Πολιτική Απορρήτου",
-            "links.vulnerability": "Πολιτική αναφοράς ευπαθειών",
-            "links.cookies": "Πολιτική Cookies",
-            "links.product": "Προϊόν",
-            "links.pricing": "Τιμοκατάλογος",
-            "links.demo": "Δωρεάν Demo",
-            "links.login": "Σύνδεση",
-            "links.support": "Υποστήριξη",
-            "links.faq": "Συχνές Ερωτήσεις",
-            "links.contact": "Επικοινωνία",
-
             "feature.day.title": "Καταγραφή ημέρας & νύχτας",
             "feature.day.text": "Πλήρης υποστήριξη για μετρητές δύο ζωνών με αυτόματο υπολογισμό της διαφοράς kWh μεταξύ των ενδείξεων.",
             "feature.analytics.title": "Διαδραστικά analytics",
             "feature.analytics.text": "Συγκρίνετε τη μηνιαία και ετήσια κατανάλωση ρεύματος με responsive γραφήματα και μέσους όρους Material.",
             "feature.pdf.title": "Άμεσες αναφορές PDF",
-            "feature.pdf.text": "Εξαγάγετε το πλήρες ιστορικό ενδείξεων σε καθαρές, εκτυπώσιμες αναφορές PDF με ένα κλικ.",
-
-            "pricing.title": "Επιλέξτε το πακέτο σας για το EMD v2.1",
-            "pricing.description": "Δοκιμάστε το live demo με δείγματα δεδομένων ή αποκτήστε πλήρη μόνιμη πρόσβαση για τους πραγματικούς μετρητές σας με μία εφάπαξ πληρωμή.",
-
-            "demo.title": "Demo",
-            "demo.description": "Δοκιμάστε το EMD v2.1 και παρακολουθήστε εύκολα την κατανάλωση ρεύματος του σπιτιού σας πριν την αγορά.",
-            "demo.priceNote": "/ άμεση προεπισκόπηση",
-            "demo.button": "Δοκιμάστε το δωρεάν Demo",
-            "demo.includes": "Περιλαμβάνει:",
-            "demo.feature1": "Καταγραφή ενδείξεων ημέρας & νύχτας (διζωνικό τιμολόγιο)",
-            "demo.feature2": "Αυτόματος υπολογισμός διαφοράς kWh ανά μήνα",
-            "demo.feature3": "Βασικά γραφήματα μηνιαίας κατανάλωσης",
-            "demo.feature4": "Διαχείριση έως 1 μετρητή ροής",
-            "demo.feature5": "Ιστορικό μετρήσεων έως 24 μήνες",
-
-            "pro.badge": "Πλήρης έκδοση • Lifetime",
-            "pro.title": "Pro",
-            "pro.description": "Πλήρης έλεγχος κατανάλωσης, εντοπισμός αποκλίσεων λογαριασμού και αναφορές PDF για ιδιώτες & επαγγελματίες.",
-            "pro.priceNote": "/ Εφάπαξ πληρωμή lifetime",
-            "pro.paymentNote": "Ασφαλής πληρωμή μέσω Stripe. Χωρίς επαναλαμβανόμενες χρεώσεις.",
-            "pro.button": "Αποκτήστε το PRO Lifetime — €10",
-            "pro.includes": "Όλα τα χαρακτηριστικά του Demo, επιπλέον:",
-            "pro.feature1": "Εντοπισμός αποκλίσεων λογαριασμού & υπερχρεώσεων",
-            "pro.feature2": "Διαδραστικά αναλυτικά γραφήματα (μηνιαία & ετήσια σύγκριση)",
-            "pro.feature3": "Εκτίμηση μελλοντικής κατανάλωσης με AI",
-            "pro.feature4": "Εξαγωγή εκτυπώσιμων αναφορών PDF & CSV με 1 κλικ",
-            "pro.feature5": "Απεριόριστη καταχώρηση kWh & ιστορικό μετρήσεων",
-            "pro.feature6": "Όλες οι μελλοντικές ενημερώσεις & προτεραιότητα στην τεχνική υποστήριξη",
-
-            "payment.secure": "Ασφαλής πληρωμή με:",
-            "footer.rights": "Με επιφύλαξη παντός δικαιώματος.",
-			
-			"links.legal": "Νομικά",
-            "links.privacy": "Πολιτική Απορρήτου",
-            "links.vulnerability": "Πολιτική αναφοράς ευπαθειών",
-            "links.cookies": "Πολιτική Cookies",
-
-            "links.product": "Προϊόν",
-            "links.pricing": "Τιμοκατάλογος",
-            "links.demo": "Δωρεάν Demo",
-            "links.login": "Σύνδεση",
-
-            "links.support": "Υποστήριξη",
-            "links.faq": "Συχνές Ερωτήσεις",
-            "links.contact": "Επικοινωνία",
-
-            "faq.badge": "Κέντρο Βοήθειας & Τεκμηρίωση",
-            "faq.title": "Συχνές Ερωτήσεις (FAQ)",
-            "faq.description": "Όλα όσα πρέπει να γνωρίζετε για το EMD, τη διζωνική καταγραφή Ημέρας & Νύχτας, τις προβλέψεις AI, τον έλεγχο αποκλίσεων λογαριασμών και την πρόσβαση Lifetime PRO.",
-            "faq.q1.title": "Τι είναι το EMD και πώς λειτουργεί;",
-            "faq.q1.answer": "Το EMD (Electricity Metrics Dashboard) είναι μια έξυπνη web εφαρμογή παρακολούθησης ενέργειας με καθαρό περιβάλλον Material. Καταχωρείτε απλώς τις μηνιαίες ενδείξεις του μετρητή σας και το σύστημα υπολογίζει αυτόματα τις διαφορές kWh, παρακολουθεί τις μηνιαίες και ετήσιες τάσεις και σας βοηθά να έχετε τον πλήρη έλεγχο της κατανάλωσής σας.",
-            "faq.q2.title": "Υποστηρίζει διζωνικούς μετρητές Ημέρας & Νύχτας;",
-            "faq.q2.answer": "Ναι. Τόσο το Δωρεάν Demo όσο και η έκδοση PRO προσφέρουν πλήρη υποστήριξη για διζωνικά τιμολόγια (Ημέρας & Νύχτας), διαχωρίζοντας και υπολογίζοντας αυτόματα την κατανάλωση kWh για κάθε ζώνη μεταξύ διαδοχικών ενδείξεων.",
-            "faq.q3.title": "Πώς λειτουργεί ο εντοπισμός αποκλίσεων λογαριασμού και υπερχρεώσεων;",
-            "faq.q3.answer": "Στην έκδοση PRO, το EMD συγκρίνει την πραγματική καταγεγραμμένη κατανάλωση kWh με τα αναμενόμενα μοτίβα χρήσης και τα χρεωμένα ποσά. Έτσι εντοπίζετε αμέσως ασυνήθιστες αυξήσεις, σφάλματα έναντι λογαριασμών ή πιθανές υπερχρεώσεις από τον πάροχό σας.",
-            "faq.q4.title": "Τι είναι η εκτίμηση κατανάλωσης με Τεχνητή Νοημοσύνη (AI);",
-            "faq.q4.answer": "Διαθέσιμη στο πακέτο PRO, η μηχανή πρόβλεψης AI αναλύει το μηνιαίο και εποχικό ιστορικό των kWh σας για να εκτιμήσει την επερχόμενη κατανάλωση ρεύματος, βοηθώντας σας να προγραμματίσετε έγκαιρα και να αποφύγετε απρόοπτους λογαριασμούς.",
-            "faq.q5.title": "Μπορώ να εξάγω τις ενδείξεις και τα γραφήματά μου σε PDF ή CSV;",
-            "faq.q5.answer": "Ναι. Με ένα κλικ μέσα από το PRO dashboard, μπορείτε να εξάγετε το πλήρες ιστορικό μετρήσεων και τις αναλυτικές συνόψεις σας σε καθαρές, εκτυπώσιμες αναφορές PDF ή αρχεία CSV για λογιστική χρήση, φορολογικό αρχείο ή προσωπική αρχειοθέτηση.",
-            "faq.q6.title": "Ποια είναι η διαφορά μεταξύ του Δωρεάν Demo και της έκδοσης PRO;",
-            "faq.q6.answer": "Το Δωρεάν Demo (€0) σας επιτρέπει να δοκιμάσετε την καταγραφή Ημέρας & Νύχτας, τον αυτόματο μηνιαίο υπολογισμό kWh, βασικά γραφήματα, 1 μετρητή ροής και ιστορικό έως 24 μηνών. Η έκδοση PRO ξεκλειδώνει απεριόριστες καταχωρήσεις & ιστορικό, εντοπισμό αποκλίσεων χρέωσης, διαδραστικά συγκριτικά γραφήματα (Μηνιαία & Ετήσια), προβλέψεις AI, εξαγωγή PDF & CSV με 1 κλικ και όλες τις μελλοντικές ενημερώσεις με προτεραιότητα στην υποστήριξη.",
-            "faq.q7.title": "Το πακέτο PRO είναι συνδρομή ή εφάπαξ πληρωμή;",
-            "faq.q7.answer": "Πρόκειται για μία εφάπαξ πληρωμή ύψους €10 για μόνιμη πρόσβαση (lifetime). Δεν υπάρχουν μηνιαίες ή ετήσιες επαναλαμβανόμενες χρεώσεις και όλες οι μελλοντικές ενημερώσεις του EMD περιλαμβάνονται χωρίς επιπλέον κόστος.",
-            "faq.q8.title": "Πώς γίνονται οι πληρωμές και πόσο ασφαλή είναι τα δεδομένα μου;",
-            "faq.q8.answer": "Όλες οι συναλλαγές διεκπεραιώνονται με ασφάλεια μέσω Stripe — δεν αποθηκεύουμε ποτέ τα στοιχεία της κάρτας σας. Ο λογαριασμός και τα δεδομένα των μετρητών σας προστατεύονται σύμφωνα με την αυστηρή Πολιτική Απορρήτου και την Πολιτική Αναφοράς Ευπαθειών μας.",
-            "faq.cta.title": "Έτοιμοι να πάρετε τον έλεγχο της κατανάλωσης ρεύματος;",
-            "faq.cta.description": "Δοκιμάστε δωρεάν το live demo ή ξεκλειδώστε σήμερα τη μόνιμη πρόσβαση PRO.",
-			
-		    "aff.badge": "Πρόγραμμα Συνεργατών",
-            "aff.title": "Φέρτε νέους χρήστες στο EMD και κερδίστε 5 € για κάθε εγγραφή",
-            "aff.description": "Το πρόγραμμα συνεργατών μας σας δίνει το 50% της αξίας της εφαρμογής (10 €) για κάθε νέα εγγραφή που φέρνετε.",
-            "aff.cta1": "Πάρτε τον κωδικό σας",
-            "aff.cta2": "Πώς λειτουργεί",
-            "aff.figure": "5 €",
-            "aff.figureNote": "για κάθε νέα εγγραφή",
-            "aff.barPartner": "Εσείς 5 €",
-            "aff.barRest": "EMD 5 €",
-            "aff.barLegend": "Αξία εφαρμογής: 10 €",
-            "aff.how.title": "Πώς λειτουργεί",
-            "aff.how.intro": "Τρία απλά βήματα, ξεκάθαρη τιμολόγηση και άμεση ενεργοποίηση λογαριασμού.",
-            "aff.step1.title": "Γίνετε συνεργάτης & βρείτε πελάτη",
-            "aff.step1.text": "Επικοινωνήστε μαζί μας για να ενταχθείτε στο πρόγραμμα συνεργατών (διαθέσιμο για εγγεγραμμένες επιχειρήσεις/ελεύθερους επαγγελματίες). Βρείτε έναν πελάτη που θέλει το EMD — σας πληρώνει ολόκληρη τη λιανική τιμή των 10 € και του εκδίδετε απόδειξη ή τιμολόγιο.",
-            "aff.step2.title": "Πληρώστε 5 € & πάρτε τον κωδικό ενεργοποίησης",
-            "aff.step2.text": "Ζητήστε μία άδεια από εμάς. Εκδίδουμε B2B τιμολόγιο 5 € (μέσω Xolo Go, 0% ΦΠΑ με αντιστροφή επιβάρυνσης για έγκυρους ενδοκοινοτικούς ΑΦΜ). Μόλις εξοφληθεί, σας στέλνουμε έναν μοναδικό κωδικό έκπτωσης 100%.",
-            "aff.step3.title": "Ενεργοποιήστε τον λογαριασμό του πελάτη σας",
-            "aff.step3.text": "Μεταβείτε στη σελίδα αγοράς, συμπληρώστε τα στοιχεία του πελάτη σας και εφαρμόστε τον μοναδικό σας κωδικό. Το σύνολο μηδενίζεται (0 €) και ο λογαριασμός EMD του πελάτη δημιουργείται αμέσως.",
-            "aff.calc.title": "Υπολογίστε τα κέρδη σας",
-            "aff.calc.intro": "Μετακινήστε το ρυθμιστικό για να δείτε πόσα μπορείτε να κερδίσετε με διαφορετικό αριθμό εγγραφών.",
-            "aff.calc.label": "Νέες εγγραφές:",
-            "aff.calc.note": "Κέρδη από",
-            "aff.calc.note2": "εγγραφές, 5 € η καθεμία.",
-            "aff.faq.title": "Συχνές ερωτήσεις συνεργατών",
-            "aff.q0.title": "Ποιοι μπορούν να συμμετάσχουν στο Πρόγραμμα Συνεργατών;",
-            "aff.q0.answer": "Εγγεγραμμένες επιχειρήσεις και ελεύθεροι επαγγελματίες με έγκυρο ΑΦΜ που μπορούν να εκδώσουν τιμολόγιο ή απόδειξη 10 € στους τελικούς πελάτες τους.",
-            "aff.q1.title": "Τι μετράει ως εγγραφή;",
-            "aff.q1.answer": "Ένας νέος λογαριασμός EMD που δημιουργείται μέσω της σελίδας αγοράς μας χρησιμοποιώντας έναν μοναδικό κωδικό ενεργοποίησης 100%, ο οποίος εκδίδεται μετά την πληρωμή τιμολογίου συνεργάτη 5 €.",
-            "aff.q2.title": "Πώς παίρνω τον κωδικό ενεργοποίησής μου;",
-            "aff.q2.answer": "Επικοινωνήστε μαζί μας με τα στοιχεία της επιχείρησής σας (και τον ενδοκοινοτικό ΑΦΜ, εάν ισχύει) για να ζητήσετε μία ή περισσότερες άδειες. Μόλις εξοφληθεί το τιμολόγιο των 5 €/άδεια, λαμβάνετε τους μοναδικούς σας κωδικούς.",
-            "aff.q3.title": "Παίρνω χρήματα από εσάς;",
-            "aff.q3.answer": "Όχι. Εισπράττετε 10 € απευθείας από τον πελάτη σας, πληρώνετε 5 € σε εμάς μέσω τιμολογίου και κρατάτε τα υπόλοιπα 5 € ως κέρδος σας.",
-            "aff.q4.title": "Μπορώ να χρησιμοποιήσω έναν κωδικό για τον δικό μου λογαριασμό;",
-            "aff.q4.answer": "Όχι. Οι κωδικοί συνεργατών προορίζονται αυστηρά για την εγγραφή νέων τελικών πελατών.",
-            "aff.cta.title": "Ξεκινήστε σήμερα. Επικοινωνήστε μαζί μας για τον κωδικό σας.",
-            "aff.cta.button": "Επικοινωνία",
-            "links.affiliate": "Πρόγραμμα συνεργατών"
+            "feature.pdf.text": "Εξαγάγετε το πλήρες ιστορικό ενδείξεων σε καθαρές, εκτυπώσιμες αναφορές PDF με ένα κλικ."
         },
 
         de: {
+            "meta.title": "EMD | Tag- & Nachtstromzähler & kWh-Verbrauch Tracker",
+            "meta.description": "Erfassen Sie Ihre Tag- und Nachtzählerstände in 30 Sekunden. Berechnen Sie den monatlichen kWh-Verbrauch und erkennen Sie Abrechnungsfehler.",
+            "meta.keywords": "Stromzähler Tracker, Tag Nacht Strom Rechner, Zweitarifzähler, Stromverbrauch Dashboard",
+            "nav.login": "Anmelden",
+            "nav.dashboard": "Dashboard",
             "cookie.title": "Wir respektieren Ihre Privatsphäre",
             "cookie.text": "Wir verwenden Cookies für anonyme Analysen zur Verbesserung von EMD. Nicht notwendige Cookies werden nur mit Ihrer Zustimmung gesetzt.",
             "cookie.accept": "Akzeptieren",
             "cookie.reject": "Ablehnen",
             "cookie.policy": "Cookie-Richtlinie",
-            "cookie.settings": "Cookie-Einstellungen",
             "hero.badge": "Intelligente Energieüberwachung für zwei Zonen",
             "hero.title": "Verfolgen und analysieren Sie Ihren Stromverbrauch",
             "hero.description": "Erfassen Sie monatliche Tag- und Nachtzählerstände, erkennen Sie Abrechnungsabweichungen und visualisieren Sie Ihren monatlichen und jährlichen kWh-Verbrauch in einem übersichtlichen Dashboard.",
             "hero.dashboard": "Zum Dashboard",
-            "hero.demo": "Live-Demo testen",
+            "hero.register": "Kostenlos registrieren",
             "hero.signin": "Zum Dashboard anmelden",
             "why.title": "Warum EMD",
             "why.item1": "Sehen Sie, was Sie tatsächlich verbrauchen. Automatische Berechnung des monatlichen kWh-Verbrauchs, sowohl für die Tag- als auch für die Nachtzählerstände.",
@@ -412,188 +110,31 @@ document.addEventListener('DOMContentLoaded', function () {
             "how.step2": "Sehen Sie sofort Ihren kWh-Verbrauch und die Diagramme.",
             "how.step3": "Prüfen Sie Ihre Rechnung und erkennen Sie etwaige Abweichungen.",
             "how.step4": "Exportieren Sie Ihren Bericht.",
-			
-		    "providers.badge": "Stromanbieter",
-            "providers.title": "Finden Sie den richtigen Anbieter",
-            "providers.description": "Wählen Sie einen Anbieter aus der Liste aus und geben Sie Ihre Daten ein, um Ihr Interesse zu bekunden.",
-            "providers.cta": "Finden Sie den richtigen Anbieter",
-			
-		    "provider.meta.title": "Stromanbieter | EMD - Electricity Metrics Dashboard",
-            "providers.badge": "Stromanbieter",
-            "providers.title": "Finden Sie den richtigen Anbieter",
-            "providers.description": "Wählen Sie einen Anbieter aus der Liste aus und geben Sie Ihre Daten ein, um Ihr Interesse zu bekunden.",
-            "providers.cta": "Finden Sie den richtigen Anbieter",
-
-            "provider.list.dei": "PPC (ΔΕΗ)",
-            "provider.list.heron": "Heron",
-            "provider.list.protergia": "Protergia",
-            "provider.list.elpedison": "Elpedison",
-            "provider.list.volton": "Volton",
-            "provider.list.other": "Anderer Anbieter",
-
-            "provider.err.provider": "Bitte wählen Sie einen Anbieter aus der Liste aus.",
-            "provider.err.name": "Der vollständige Name ist erforderlich.",
-            "provider.err.email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-            "provider.err.phone": "Die Telefonnummer ist ungültig.",
-
-            "provider.alert.successTitle": "Vielen Dank!",
-            "provider.alert.successText": "Ihre Interessenbekundung wurde erfolgreich gesendet. Wir werden uns in Kürze bei Ihnen melden.",
-            "provider.alert.fixErrors": "Bitte korrigieren Sie Folgendes:",
-            "provider.alert.errorTitle": "Etwas ist schiefgelaufen.",
-            "provider.alert.errorText": "Bitte versuchen Sie es später erneut.",
-
-            "provider.selector.title": "Anbieter auswählen",
-            "provider.selector.label": "Stromanbieter",
-            "provider.selector.placeholder": "-- Anbieter auswählen --",
-            "provider.selector.hint": "Das Formular erscheint, sobald Sie einen Anbieter auswählen.",
-
-            "provider.form.title": "Interessenbekundung für",
-            "provider.form.name": "Vollständiger Name",
-            "provider.form.email": "E-Mail",
-            "provider.form.phone": "Telefon",
-            "provider.form.area": "Region / Gemeinde",
-            "provider.form.consumption": "Durchschnittlicher Monatsverbrauch (kWh)",
-            "provider.form.message": "Nachricht (optional)",
-            "provider.form.submit": "Senden",
-
             "footer.rights": "Alle Rechte vorbehalten.",
-            "links.legal": "Rechtliches",
-            "links.privacy": "Datenschutzerklärung",
-            "links.vulnerability": "Richtlinie zur Meldung von Sicherheitslücken",
-            "links.cookies": "Cookie-Richtlinie",
-            "links.product": "Produkt",
-            "links.pricing": "Preise",
-            "links.demo": "Live-Demo",
-            "links.login": "Anmelden",
-            "links.support": "Support",
-            "links.faq": "Häufige Fragen",
-            "links.contact": "Kontakt",
-
             "feature.day.title": "Tag- & Nachtzählung",
             "feature.day.text": "Volle Unterstützung für Zweizonenzähler mit automatischer Berechnung der kWh-Differenzen zwischen den Ablesungen.",
             "feature.analytics.title": "Interaktive Analysen",
-            "feature.analytics.text": "Vergleichen Sie den monatlichen und jährlichen Stromverbrauch mit responsiven Material-3-Diagrammen und Durchschnittswerten.",
+            "feature.analytics.text": "Vergleichen Sie den monatlichen und jährlichen Stromverbrauch mit responsiven Material-Diagrammen und Durchschnittswerten.",
             "feature.pdf.title": "Sofortige PDF-Berichte",
-            "feature.pdf.text": "Exportieren Sie Ihren vollständigen Ableseverlauf mit einem Klick in saubere, druckbare PDF-Berichte.",
-
-            "pricing.title": "Wählen Sie Ihr Paket für EMD v2.1",
-            "pricing.description": "Testen Sie die Live-Demo mit Beispieldaten oder schalten Sie den vollständigen lebenslangen Zugriff für Ihre realen Zähler mit einer einmaligen Zahlung frei.",
-
-            "demo.title": "Demo",
-            "demo.description": "Testen Sie EMD v2.1 und überwachen Sie den Stromverbrauch Ihres Hauses ganz einfach, bevor Sie kaufen.",
-            "demo.priceNote": "/ sofortige Vorschau",
-            "demo.button": "Kostenlose Demo testen",
-            "demo.includes": "Enthalten:",
-            "demo.feature1": "Erfassung von Tag- und Nachtzählerständen (Zweizonentarif)",
-            "demo.feature2": "Automatische Berechnung der monatlichen kWh-Differenz",
-            "demo.feature3": "Grundlegende Diagramme zum monatlichen Verbrauch",
-            "demo.feature4": "Verwaltung von bis zu 1 Durchflusszähler",
-            "demo.feature5": "Messhistorie bis zu 24 Monate",
-
-            "pro.badge": "Vollversion • Lebenslang",
-            "pro.title": "Pro",
-            "pro.description": "Umfassende Verbrauchskontrolle, Erkennung von Abrechnungsabweichungen und PDF-Berichte für Privatpersonen & Unternehmen.",
-            "pro.priceNote": "/ Einmalzahlung, lebenslang",
-            "pro.paymentNote": "Sicherer Checkout über Stripe. Keine wiederkehrenden Gebühren.",
-            "pro.button": "PRO Lifetime erhalten — €10",
-            "pro.includes": "Alle Funktionen der Demo, plus:",
-            "pro.feature1": "Erkennung von Abrechnungsabweichungen & Übergebühren",
-            "pro.feature2": "Interaktive Analyse-Diagramme (monatlicher & jährlicher Vergleich)",
-            "pro.feature3": "KI-gestützte Schätzung des künftigen Verbrauchs",
-            "pro.feature4": "Export druckbarer PDF- & CSV-Berichte mit einem Klick",
-            "pro.feature5": "Unbegrenzte kWh-Eingabe & Messhistorie",
-            "pro.feature6": "Alle künftigen Updates & prioritärer technischer Support",
-
-            "payment.secure": "Sichere Zahlung mit:",
-            "footer.rights": "Alle Rechte vorbehalten.",
-			
-			"links.legal": "Rechtliches",
-            "links.privacy": "Datenschutzerklärung",
-            "links.vulnerability": "Richtlinie zur Meldung von Sicherheitslücken",
-            "links.cookies": "Cookie-Richtlinie",
-
-            "links.product": "Produkt",
-            "links.pricing": "Preise",
-            "links.demo": "Live-Demo",
-            "links.login": "Anmelden",
-
-            "links.support": "Support",
-            "links.faq": "Häufige Fragen",
-            "links.contact": "Kontakt",
-
-            "faq.badge": "Hilfecenter & Dokumentation",
-            "faq.title": "Häufig gestellte Fragen (FAQ)",
-            "faq.description": "Alles, was Sie über EMD, Zweizonen-Tag- & Nachtmessung, KI-Verbrauchsprognosen, Abrechnungsprüfungen und den lebenslangen PRO-Zugang wissen müssen.",
-            "faq.q1.title": "Was ist EMD und wie funktioniert es?",
-            "faq.q1.answer": "EMD (Electricity Metrics Dashboard) ist eine intelligente Webanwendung zur Energieüberwachung mit einer übersichtlichen Material-3-Oberfläche. Sie geben einfach Ihre monatlichen Zählerstände ein, und das System berechnet automatisch die kWh-Verbrauchsdifferenzen, verfolgt monatliche sowie jährliche Trends und hilft Ihnen, die volle Kontrolle über Ihren Stromverbrauch zu behalten.",
-            "faq.q2.title": "Werden Zweizonen-Stromzähler (Tag & Nacht) unterstützt?",
-            "faq.q2.answer": "Ja. Sowohl die kostenlose Demo als auch die PRO-Version bieten volle Unterstützung für Zweizonentarife (Tag & Nacht) und trennen sowie berechnen den kWh-Verbrauch für jede Zone zwischen aufeinanderfolgenden Ablesungen automatisch.",
-            "faq.q3.title": "Wie funktioniert die Erkennung von Abrechnungsabweichungen und Übergebühren?",
-            "faq.q3.answer": "In der PRO-Version vergleicht EMD Ihren tatsächlich erfassten kWh-Verbrauch mit erwarteten Verbrauchsmustern und abgerechneten Werten. So lassen sich ungewöhnliche Spitzen, Schätzfehler oder mögliche Übergebühren Ihres Stromanbieters sofort erkennen.",
-            "faq.q4.title": "Was ist die KI-gestützte Verbrauchsprognose?",
-            "faq.q4.answer": "Die im PRO-Tarif verfügbare KI-Prognose-Engine analysiert Ihre historischen monatlichen und saisonalen kWh-Daten, um Ihren künftigen Stromverbrauch hochzurechnen – damit Sie vorausschauend planen und unerwartete Stromrechnungen vermeiden können.",
-            "faq.q5.title": "Kann ich meine Zählerstände und Analysen als PDF oder CSV exportieren?",
-            "faq.q5.answer": "Ja. Mit einem Klick im PRO-Dashboard können Sie Ihren gesamten Ableseverlauf sowie analytische Zusammenfassungen als saubere, druckbare PDF-Berichte oder CSV-Dateien für Buchhaltung, Steuerunterlagen oder die persönliche Archivierung exportieren.",
-            "faq.q6.title": "Was ist der Unterschied zwischen der kostenlosen Demo und der PRO-Version?",
-            "faq.q6.answer": "Mit der kostenlosen Demo (€0) können Sie die Tag- & Nachtzählung, die automatische monatliche kWh-Berechnung, Basisdiagramme, 1 Durchflusszähler und bis zu 24 Monate Historie testen. Die PRO-Version bietet unbegrenzte kWh-Einträge & Historie, Erkennung von Abrechnungsabweichungen, interaktive monatliche & jährliche Vergleichsdiagramme, KI-Verbrauchsprognosen, 1-Klick-PDF- & CSV-Exporte sowie alle künftigen Updates inklusive prioritärem Support.",
-            "faq.q7.title": "Ist der PRO-Tarif ein Abonnement oder eine Einmalzahlung?",
-            "faq.q7.answer": "Es handelt sich um eine einmalige Zahlung von €10 für lebenslangen Zugriff. Es gibt keine monatlichen oder jährlichen laufenden Gebühren, und alle künftigen Updates für EMD sind ohne Aufpreis enthalten.",
-            "faq.q8.title": "Wie werden Zahlungen abgewickelt und sind meine Daten sicher?",
-            "faq.q8.answer": "Alle Zahlungsvorgänge werden sicher über Stripe abgewickelt – wir speichern niemals Ihre Kreditkartendaten. Ihr Konto und Ihre Zählerdaten sind gemäß unseren strengen Datenschutz- und Sicherheitsrichtlinien geschützt.",
-            "faq.cta.title": "Bereit, die volle Kontrolle über Ihren Stromverbrauch zu übernehmen?",
-            "faq.cta.description": "Testen Sie die Live-Demo kostenlos oder sichern Sie sich noch heute lebenslangen PRO-Zugang.",
-			
-            "aff.badge": "Partnerprogramm",
-            "aff.title": "Bringen Sie neue Nutzer zu EMD und verdienen Sie 5 € für jede Registrierung",
-            "aff.description": "Unser Partnerprogramm zahlt Ihnen 50 % des Werts der App (10 €) für jede neue Registrierung, die Sie bringen.",
-            "aff.cta1": "Ihren Code erhalten",
-            "aff.cta2": "So funktioniert’s",
-            "aff.figure": "5 €",
-            "aff.figureNote": "pro neuer Registrierung",
-            "aff.barPartner": "Sie 5 €",
-            "aff.barRest": "EMD 5 €",
-            "aff.barLegend": "Wert der App: 10 €",
-            "aff.how.title": "So funktioniert’s",
-            "aff.how.intro": "Drei einfache Schritte, klare Rechnungsstellung und sofortige Kontoaktivierung.",
-            "aff.step1.title": "Partner werden & Kunden finden",
-            "aff.step1.text": "Kontaktieren Sie uns, um dem Partnerprogramm beizutreten (verfügbar für registrierte Unternehmen/Freiberufler). Finden Sie einen Kunden, der EMD möchte – er zahlt Ihnen den vollen Verkaufspreis von 10 € und Sie stellen ihm eine Quittung/Rechnung aus.",
-            "aff.step2.title": "5 € zahlen & Aktivierungscode erhalten",
-            "aff.step2.text": "Fordern Sie eine Lizenz bei uns an. Wir stellen eine B2B-Rechnung über 5 € aus (über Xolo Go, 0 % MwSt. Reverse Charge für gültige EU-USt-IdNr.). Nach Zahlungseingang senden wir Ihnen einen eindeutigen 100-%-Rabattcode.",
-            "aff.step3.title": "Konto Ihres Kunden aktivieren",
-            "aff.step3.text": "Gehen Sie auf unsere Checkout-Seite, geben Sie die Daten Ihres Kunden ein und wenden Sie Ihren eindeutigen Code an. Der Gesamtbetrag sinkt auf 0 € und das EMD-Konto Ihres Kunden wird sofort erstellt.",
-            "aff.calc.title": "Berechnen Sie Ihren Verdienst",
-            "aff.calc.intro": "Bewegen Sie den Regler, um zu sehen, was Sie mit unterschiedlich vielen Registrierungen verdienen könnten.",
-            "aff.calc.label": "Neue Registrierungen:",
-            "aff.calc.note": "Verdienst bei",
-            "aff.calc.note2": "Registrierungen zu je 5 €.",
-            "aff.faq.title": "Häufige Fragen für Partner",
-            "aff.q0.title": "Wer kann am Partnerprogramm teilnehmen?",
-            "aff.q0.answer": "Registrierte Unternehmen und Freiberufler mit gültiger Steuer-/USt-IdNr., die ihren Endkunden eine Rechnung/Quittung über 10 € ausstellen können.",
-            "aff.q1.title": "Was zählt als Registrierung?",
-            "aff.q1.answer": "Ein neues EMD-Konto, das über unsere Checkout-Seite mit einem eindeutigen 100-%-Aktivierungscode erstellt wird, der nach Zahlung einer Partnerrechnung über 5 € ausgestellt wurde.",
-            "aff.q2.title": "Wie erhalte ich meinen Aktivierungscode?",
-            "aff.q2.answer": "Kontaktieren Sie uns mit Ihren Unternehmensdaten (und ggf. Ihrer EU-USt-IdNr.), um eine oder mehrere Lizenzen anzufordern. Sobald die Rechnung über 5 €/Lizenz beglichen ist, erhalten Sie Ihren eindeutigen Code.",
-            "aff.q3.title": "Erhalte ich Geld von Ihnen?",
-            "aff.q3.answer": "Nein. Sie kassieren 10 € direkt von Ihrem Kunden, zahlen 5 € per Rechnung an uns und behalten die restlichen 5 € als Ihren Gewinn.",
-            "aff.q4.title": "Kann ich einen Code für mein eigenes Konto nutzen?",
-            "aff.q4.answer": "Nein. Partnercodes sind ausschließlich für die Registrierung neuer Endkunden bestimmt.",
-            "aff.cta.title": "Starten Sie heute. Kontaktieren Sie uns für Ihren Code.",
-            "aff.cta.button": "Kontakt",
-            "links.affiliate": "Partnerprogramm"
+            "feature.pdf.text": "Exportieren Sie Ihren vollständigen Ableseverlauf mit einem Klick in saubere, druckbare PDF-Berichte."
         },
-		
-	    he: {
+
+        he: {
+            "meta.title": "EMD | מעקב וניתוח צריכת חשמל יום ולילה (kWh)",
+            "meta.description": "רשום את קריאות המונה החודשיות שלך ביום ובלילה ב-30 שניות. חשב צריכת kWh, זהה חיובי יתר וייצא דוחות PDF.",
+            "meta.keywords": "מעקב צריכת חשמל, מונה יום ולילה, חישוב kWh, בדיקת חשבון חשמל",
+            "nav.login": "התחברות",
+            "nav.dashboard": "לוח בקרה",
             "cookie.title": "אנחנו מכבדים את הפרטיות שלך",
             "cookie.text": "אנו משתמשים בעוגיות לניתוח אנונימי לשיפור EMD. עוגיות לא הכרחיות יופעלו רק אם תאשר.",
             "cookie.accept": "אישור",
             "cookie.reject": "דחייה",
             "cookie.policy": "מדיניות עוגיות",
-            "cookie.settings": "הגדרות עוגיות",
             "hero.badge": "ניטור אנרגיה חכם דו-תעריפי",
             "hero.title": "עקוב ונתח את צריכת החשמל שלך",
             "hero.description": "רשום את קריאות המונה החודשיות שלך ביום ובלילה, זהה חריגות בחיובים והצג את צריכת ה-kWh החודשית והשנתית שלך בלוח בקרה נקי בעיצוב Material.",
             "hero.dashboard": "מעבר ללוח הבקרה",
-            "hero.demo": "נסה הדגמה חיה",
+            "hero.register": "הרשמה חינם",
             "hero.signin": "התחבר ללוח הבקרה",
             "why.title": "למה EMD",
             "why.item1": "ראו מה אתם צורכים בפועל. חישוב אוטומטי של צריכת ה-kWh החודשית, עבור קריאות מונה של יום ולילה.",
@@ -606,187 +147,31 @@ document.addEventListener('DOMContentLoaded', function () {
             "how.step2": "צפו מיד בצריכת ה-kWh ובגרפים שלכם.",
             "how.step3": "בדקו את החשבון ואתרו אי-התאמות.",
             "how.step4": "ייצאו את הדוח שלכם.",
-			
-			"providers.badge": "ספקי חשמל",
-            "providers.title": "מצאו את הספק המתאים",
-            "providers.description": "בחרו ספק מהרשימה ומלאו את פרטיכם כדי להביע עניין.",
-            "providers.cta": "מצאו את הספק המתאים",
-			
-		    "provider.meta.title": "ספקי חשמל | EMD - Electricity Metrics Dashboard",
-            "providers.badge": "ספקי חשמל",
-            "providers.title": "מצאו את הספק המתאים",
-            "providers.description": "בחרו ספק מהרשימה ומלאו את פרטיכם כדי להביע עניין.",
-            "providers.cta": "מצאו את הספק המתאים",
-
-            "provider.list.dei": "PPC (ΔΕΗ)",
-            "provider.list.heron": "Heron",
-            "provider.list.protergia": "Protergia",
-            "provider.list.elpedison": "Elpedison",
-            "provider.list.volton": "Volton",
-            "provider.list.other": "ספק אחר",
-
-            "provider.err.provider": "אנא בחרו ספק מהרשימה.",
-            "provider.err.name": "שם מלא הוא שדה חובה.",
-            "provider.err.email": "אנא הזינו כתובת אימייל תקינה.",
-            "provider.err.phone": "מספר הטלפון אינו תקין.",
-
-            "provider.alert.successTitle": "תודה רבה!",
-            "provider.alert.successText": "פנייתך נשלחה בהצלחה. ניצור איתך קשר בהקדם.",
-            "provider.alert.fixErrors": "אנא תקנו את השגיאות הבאות:",
-            "provider.alert.errorTitle": "משהו השתבש.",
-            "provider.alert.errorText": "אנא נסו שוב מאוחר יותר.",
-
-            "provider.selector.title": "בחירת ספק",
-            "provider.selector.label": "ספק חשמל",
-            "provider.selector.placeholder": "-- בחרו ספק --",
-            "provider.selector.hint": "הטופס יופיע מיד לאחר בחירת ספק.",
-
-            "provider.form.title": "הבעת עניין עבור",
-            "provider.form.name": "שם מלא",
-            "provider.form.email": "אימייל",
-            "provider.form.phone": "טלפון",
-            "provider.form.area": "אזור / עיר",
-            "provider.form.consumption": "צריכה חודשית ממוצעת (kWh)",
-            "provider.form.message": "הודעה (אופציונלי)",
-            "provider.form.submit": "שליחה",
-
             "footer.rights": "כל הזכויות שמורות.",
-            "links.legal": "משפטי",
-            "links.privacy": "מדיניות פרטיות",
-            "links.vulnerability": "מדיניות דיווח על פגיעויות",
-            "links.cookies": "מדיניות עוגיות (Cookies)",
-            "links.product": "מוצר",
-            "links.pricing": "תמחור",
-            "links.demo": "הדגמה חיה",
-            "links.login": "התחברות",
-            "links.support": "תמיכה",
-            "links.faq": "שאלות נפוצות",
-            "links.contact": "צור קשר",
-
             "feature.day.title": "מדידת יום ולילה",
             "feature.day.text": "תמיכה מלאה במונים דו-אזוריים עם חישוב אוטומטי של הפרשי kWh בין הקריאות.",
             "feature.analytics.title": "ניתוח נתונים אינטראקטיבי",
             "feature.analytics.text": "השווה את צריכת החשמל החודשית והשנתית באמצעות גרפים רספונסיביים וממוצעים.",
             "feature.pdf.title": "דוחות PDF מיידיים",
-            "feature.pdf.text": "ייצא את היסטוריית קריאות המונה המלאה שלך לדוחות PDF נקיים ומוכנים להדפסה בלחיצה אחת.",
-
-            "pricing.title": "בחר את החבילה שלך עבור EMD v2.1",
-            "pricing.description": "התנסה בהדגמה החיה עם נתונים לדוגמה או פתח גישה מלאה לכל החיים עבור המונים האמיתיים שלך בתשלום חד-פעמי.",
-
-            "demo.title": "הדגמה (Demo)",
-            "demo.description": "נסה את EMD v2.1 ועקוב בקלות אחר צריכת החשמל הביתית שלך לפני הרכישה.",
-            "demo.priceNote": "/ תצוגה מקדימה מיידית",
-            "demo.button": "נסה הדגמה חינם",
-            "demo.includes": "כולל:",
-            "demo.feature1": "רישום מדידות יום ולילה (תעריף דו-אזורי)",
-            "demo.feature2": "חישוב אוטומטי של הפרש kWh לחודש",
-            "demo.feature3": "גרפים בסיסיים של צריכה חודשית",
-            "demo.feature4": "ניהול של עד מונה זרימה אחד",
-            "demo.feature5": "היסטוריית מדידות עד 24 חודשים",
-
-            "pro.badge": "גרסה מלאה • לכל החיים",
-            "pro.title": "Pro",
-            "pro.description": "בקרת צריכה מקיפה, זיהוי חריגות בחיוב ודוחות PDF לאנשים פרטיים ולאנשי מקצוע.",
-            "pro.priceNote": "/ תשלום חד-פעמי לכל החיים",
-            "pro.paymentNote": "תשלום מאובטח דרך Stripe. ללא דמי מנוי חוזרים.",
-            "pro.button": "קבל PRO לכל החיים — €10",
-            "pro.includes": "כל התכונות של גרסת ההדגמה, ובנוסף:",
-            "pro.feature1": "זיהוי חריגות בחיוב וחיובי יתר",
-            "pro.feature2": "גרפים אנליטיים אינטראקטיביים (השוואה חודשית ושנתית)",
-            "pro.feature3": "תחזית צריכה משוערת מבוססת בינה מלאכותית (AI)",
-            "pro.feature4": "ייצוא דוחות PDF ו-CSV להדפסה בלחיצה אחת",
-            "pro.feature5": "הזנת kWh והיסטוריית מדידות ללא הגבלה",
-            "pro.feature6": "כל העדכונים העתידיים ותמיכה טכנית בעדיפות עליונה",
-
-            "payment.secure": "תשלום מאובטח באמצעות:",
-            "footer.rights": "כל הזכויות שמורות.",
-
-            "links.legal": "משפטי",
-            "links.privacy": "מדיניות פרטיות",
-            "links.vulnerability": "מדיניות דיווח על פגיעויות",
-            "links.cookies": "מדיניות עוגיות (Cookies)",
-
-            "links.product": "מוצר",
-            "links.pricing": "תמחור",
-            "links.demo": "הדגמה חיה",
-            "links.login": "התחברות",
-
-            "links.support": "תמיכה",
-            "links.faq": "שאלות נפוצות",
-            "links.contact": "צור קשר",
-
-            "faq.badge": "מרכז עזרה ותיעוד",
-            "faq.title": "שאלות נפוצות (FAQ)",
-            "faq.description": "כל מה שצריך לדעת על EMD, מדידת יום ולילה דו-אזורית, תחזיות צריכה מבוססות AI, בדיקת חריגות בחיובים וגישת PRO לכל החיים.",
-            "faq.q1.title": "מהו EMD וכיצד הוא פועל?",
-            "faq.q1.answer": "EMD (Electricity Metrics Dashboard) היא אפליקציית רשת חכמה לניטור אנרגיה המעוצבת בממשק Material נקי. כל שעליך לעשות הוא להזין את קריאות המונה החודשיות שלך, והמערכת מחשבת אוטומטית את הפרשי צריכת ה-kWh, עוקבת אחר מגמות חודשיות ושנתיות ועוזרת לך לשמור על שליטה מלאה בצריכת החשמל.",
-            "faq.q2.title": "האם המערכת תומכת במוני חשמל דו-אזוריים (יום ולילה)?",
-            "faq.q2.answer": "כן. הן גרסת ההדגמה החינמית והן גרסת ה-PRO מציעות תמיכה מלאה בתעריפים דו-אזוריים (יום ולילה), ומפרידות ומחשבות אוטומטית את צריכת ה-kWh עבור כל אזור בין קריאות עוקבות.",
-            "faq.q3.title": "כיצד פועל זיהוי חריגות בחיובים וחיובי יתר?",
-            "faq.q3.answer": "בגרסת ה-PRO, מערכת EMD משווה את צריכת ה-kWh בפועל שנרשמה מול דפוסי הצריכה הצפויים והסכומים שחויבו. כך קל לזהות מיד קפיצות חריגות, טעויות בהערכות חשבון או חיובי יתר אפשריים מצד ספק החשמל.",
-            "faq.q4.title": "מהי תחזית הצריכה המשוערת מבוססת AI?",
-            "faq.q4.answer": "מנוע החיזוי מבוסס הבינה המלאכותית, הזמין בתוכנית ה-PRO, מנתח את נתוני ה-kWh ההיסטוריים החודשיים והעונתיים שלך כדי להעריך את צריכת החשמל הקרובה, ועוזר לך לתכנן מראש ולהימנע מחשבונות חשמל מפתיעים.",
-            "faq.q5.title": "האם ניתן לייצא את הקריאות והניתוחים שלי ל-PDF או CSV?",
-            "faq.q5.answer": "כן. בלחיצה אחת מתוך לוח הבקרה של PRO, תוכל לייצא את היסטוריית קריאות המונה המלאה ואת הסיכומים האנליטיים לדוחות PDF נקיים להדפסה או לקובצי CSV לצורכי הנהלת חשבונות, דיווחי מס או ארכיון אישי.",
-            "faq.q6.title": "מה ההבדל בין גרסת ההדגמה החינמית לגרסת ה-PRO?",
-            "faq.q6.answer": "גרסת ההדגמה החינמית (€0) מאפשרת להתנסות במדידת יום ולילה, חישוב kWh חודשי אוטומטי, גרפים בסיסיים, מונה זרימה אחד והיסטוריה של עד 24 חודשים. גרסת ה-PRO פותחת הזנות kWh והיסטוריה ללא הגבלה, זיהוי חריגות בחיוב, גרפי השוואה חודשיים ושנתיים אינטראקטיביים, תחזיות צריכה מבוססות AI, ייצוא PDF ו-CSV בלחיצה אחת ואת כל העדכונים העתידיים עם תמיכה בעדיפות עליונה.",
-            "faq.q7.title": "האם תוכנית ה-PRO היא מנוי או תשלום חד-פעמי?",
-            "faq.q7.answer": "זהו תשלום חד-פעמי בסך €10 עבור גישה לכל החיים. אין דמי מנוי חודשיים או שנתיים, וכל העדכונים העתידיים של EMD כלולים ללא עלות נוספת.",
-            "faq.q8.title": "כיצד מעובדים התשלומים והאם הנתונים שלי מאובטחים?",
-            "faq.q8.answer": "כל עסקאות התשלום מעובדות בצורה מאובטחת דרך Stripe — איננו שומרים לעולם את פרטי כרטיס האשראי שלך. החשבון ונתוני המונים שלך מוגנים בהתאם למדיניות הפרטיות ומדיניות דיווח הפגיעויות המחמירות שלנו.",
-            "faq.cta.title": "מוכנים לקחת שליטה על צריכת החשמל שלכם?",
-            "faq.cta.description": "נסו את ההדגמה החיה בחינם או פתחו גישת PRO לכל החיים עוד היום.",
-			
-            "aff.badge": "תוכנית שותפים",
-            "aff.title": "הביאו משתמשים חדשים ל-EMD והרוויחו 5 € על כל הרשמה",
-            "aff.description": "תוכנית השותפים שלנו משלמת לכם 50% משווי האפליקציה (10 €) על כל הרשמה חדשה שאתם מביאים.",
-            "aff.cta1": "קבלו את הקוד שלכם",
-            "aff.cta2": "איך זה עובד",
-            "aff.figure": "5 €",
-            "aff.figureNote": "על כל הרשמה חדשה",
-            "aff.barPartner": "אתם 5 €",
-            "aff.barRest": "EMD 5 €",
-            "aff.barLegend": "שווי האפליקציה: 10 €",
-            "aff.how.title": "איך זה עובד",
-            "aff.how.intro": "שלושה שלבים פשוטים, חשבוניות מסודרות והפעלת חשבון מיידית.",
-            "aff.step1.title": "הצטרפו כשותפים ומצאו לקוח",
-            "aff.step1.text": "צרו איתנו קשר כדי להצטרף לתוכנית השותפים (זמין לעסקים רשומים ועצמאים). מצאו לקוח שמעוניין ב-EMD — הוא משלם לכם את המחיר המלא של 10 € ואתם מנפיקים לו קבלה או חשבונית.",
-            "aff.step2.title": "שלמו 5 € וקבלו קוד הפעלה",
-            "aff.step2.text": "בקשו מאיתנו רישיון. אנו מנפיקים חשבונית B2B על סך 5 € (דרך Xolo Go, 0% מע״מ בחיוב הפוך למספרי מע״מ אירופיים תקינים). לאחר התשלום, נשלח לכם קוד הנחה ייחודי של 100%.",
-            "aff.step3.title": "הפעילו את חשבון הלקוח שלכם",
-            "aff.step3.text": "עברו לעמוד התשלום שלנו, הזינו את פרטי הלקוח והחילו את הקוד הייחודי שלכם. הסכום לתשלום יורד ל-0 € וחשבון ה-EMD של הלקוח נוצר מיד.",
-            "aff.calc.title": "חשבו את הרווחים שלכם",
-            "aff.calc.intro": "הזיזו את המחוון כדי לראות כמה תוכלו להרוויח עם מספרי הרשמות שונים.",
-            "aff.calc.label": "הרשמות חדשות:",
-            "aff.calc.note": "רווחים מ-",
-            "aff.calc.note2": "הרשמות, 5 € כל אחת.",
-            "aff.faq.title": "שאלות נפוצות לשותפים",
-            "aff.q0.title": "מי יכול להצטרף לתוכנית השותפים?",
-            "aff.q0.answer": "עסקים רשומים ועצמאים בעלי מספר עוסק/מע״מ תקף שיכולים להנפיק חשבונית או קבלה על סך 10 € ללקוחות הקצה שלהם.",
-            "aff.q1.title": "מה נחשב להרשמה?",
-            "aff.q1.answer": "חשבון EMD חדש שנוצר דרך עמוד התשלום שלנו באמצעות קוד הפעלה ייחודי של 100%, שהונפק לאחר תשלום חשבונית שותף בסך 5 €.",
-            "aff.q2.title": "איך מקבלים את קוד ההפעלה?",
-            "aff.q2.answer": "צרו איתנו קשר עם פרטי העסק שלכם (ומספר מע״מ אירופי, אם רלוונטי) כדי לבקש רישיון אחד או יותר. מיד עם הסדרת החשבונית של 5 € לרישיון, תקבלו את הקודים הייחודיים שלכם.",
-            "aff.q3.title": "האם מקבלים כסף מכם?",
-            "aff.q3.answer": "לא. אתם גובים 10 € ישירות מהלקוח שלכם, משלמים לנו 5 € כנגד חשבונית ושומרים את 5 € הנותרים כרווח שלכם.",
-            "aff.q4.title": "האם אפשר להשתמש בקוד לחשבון של עצמי?",
-            "aff.q4.answer": "לא. קודי שותפים מיועדים אך ורק לרישום לקוחות קצה חדשים.",
-            "aff.cta.title": "התחילו היום. צרו קשר לקבלת הקוד שלכם.",
-            "aff.cta.button": "צרו קשר",
-            "links.affiliate": "תוכנית שותפים"
+            "feature.pdf.text": "ייצא את היסטוריית קריאות המונה המלאה שלך לדוחות PDF נקיים ומוכנים להדפסה בלחיצה אחת."
         },
-	    fr: {
+
+        fr: {
+            "meta.title": "EMD | Suivi Compteur Électrique Jour & Nuit et kWh",
+            "meta.description": "Enregistrez vos relevés Jour & Nuit en 30 secondes. Calculez votre consommation en kWh, détectez les surfacturations et exportez en PDF.",
+            "meta.keywords": "suivi compteur électrique, calcul kwh jour nuit, compteur bi-zone, consommation électricité",
+            "nav.login": "Connexion",
+            "nav.dashboard": "Tableau de bord",
             "cookie.title": "Nous respectons votre vie privée",
             "cookie.text": "Nous utilisons des cookies d'analyse anonymes pour améliorer EMD. Les cookies non essentiels ne sont activés que si vous les acceptez.",
             "cookie.accept": "Accepter",
             "cookie.reject": "Refuser",
             "cookie.policy": "Politique relative aux cookies",
-            "cookie.settings": "Paramètres des cookies",
             "hero.badge": "Suivi intelligent de l'énergie à double zone",
             "hero.title": "Suivez et analysez votre consommation d'électricité",
             "hero.description": "Enregistrez vos relevés mensuels de compteur Jour & Nuit, détectez les anomalies de facturation et visualisez votre consommation mensuelle et annuelle en kWh dans un tableau de bord Material épuré.",
             "hero.dashboard": "Accéder au tableau de bord",
-            "hero.demo": "Essayer la démo en direct",
+            "hero.register": "Inscription gratuite",
             "hero.signin": "Se connecter au tableau de bord",
             "why.title": "Pourquoi EMD",
             "why.item1": "Voyez ce que vous consommez réellement. Calcul automatique de votre consommation mensuelle en kWh, pour les relevés jour et nuit.",
@@ -799,169 +184,31 @@ document.addEventListener('DOMContentLoaded', function () {
             "how.step2": "Visualisez immédiatement votre consommation en kWh et vos graphiques.",
             "how.step3": "Vérifiez votre facture et repérez les éventuels écarts.",
             "how.step4": "Exportez votre rapport.",
-
-            "providers.badge": "Fournisseurs d'électricité",
-            "providers.title": "Trouvez le bon fournisseur",
-            "providers.description": "Sélectionnez un fournisseur dans la liste et remplissez vos coordonnées pour manifester votre intérêt.",
-            "providers.cta": "Trouvez le bon fournisseur",
-
-            "provider.meta.title": "Fournisseurs d'électricité | EMD - Electricity Metrics Dashboard",
-
-            "provider.list.dei": "PPC (ΔΕΗ)",
-            "provider.list.heron": "Heron",
-            "provider.list.protergia": "Protergia",
-            "provider.list.elpedison": "Elpedison",
-            "provider.list.volton": "Volton",
-            "provider.list.other": "Autre fournisseur",
-
-            "provider.err.provider": "Veuillez sélectionner un fournisseur dans la liste.",
-            "provider.err.name": "Le nom complet est obligatoire.",
-            "provider.err.email": "Veuillez saisir une adresse e-mail valide.",
-            "provider.err.phone": "Le numéro de téléphone n'est pas valide.",
-
-            "provider.alert.successTitle": "Merci !",
-            "provider.alert.successText": "Votre demande d'intérêt a bien été envoyée. Nous vous contacterons sous peu.",
-            "provider.alert.fixErrors": "Veuillez corriger les points suivants :",
-            "provider.alert.errorTitle": "Une erreur s'est produite.",
-            "provider.alert.errorText": "Veuillez réessayer plus tard.",
-
-            "provider.selector.title": "Sélectionner un fournisseur",
-            "provider.selector.label": "Fournisseur d'électricité",
-            "provider.selector.placeholder": "-- Sélectionnez un fournisseur --",
-            "provider.selector.hint": "Le formulaire apparaîtra dès que vous aurez sélectionné un fournisseur.",
-
-            "provider.form.title": "Manifester son intérêt pour",
-            "provider.form.name": "Nom complet",
-            "provider.form.email": "E-mail",
-            "provider.form.phone": "Téléphone",
-            "provider.form.area": "Région / Commune",
-            "provider.form.consumption": "Consommation mensuelle moyenne (kWh)",
-            "provider.form.message": "Message (facultatif)",
-            "provider.form.submit": "Envoyer",
-
             "footer.rights": "Tous droits réservés.",
-            "links.legal": "Mentions légales",
-            "links.privacy": "Politique de confidentialité",
-            "links.vulnerability": "Politique de signalement des vulnérabilités",
-            "links.cookies": "Politique relative aux cookies",
-            "links.product": "Produit",
-            "links.pricing": "Tarifs",
-            "links.demo": "Démo en direct",
-            "links.login": "Connexion",
-            "links.support": "Assistance",
-            "links.faq": "FAQ",
-            "links.contact": "Nous contacter",
-
             "feature.day.title": "Comptage Jour & Nuit",
             "feature.day.text": "Prise en charge complète des compteurs à double zone avec calcul automatique des écarts en kWh entre les relevés.",
             "feature.analytics.title": "Analyses interactives",
             "feature.analytics.text": "Comparez votre consommation d'électricité mensuelle et annuelle grâce à des graphiques Material réactifs et des moyennes.",
             "feature.pdf.title": "Rapports PDF instantanés",
-            "feature.pdf.text": "Exportez l'intégralité de votre historique de relevés dans des rapports PDF épurés et imprimables en un clic.",
-
-            "pricing.title": "Choisissez votre formule pour EMD v2.1",
-            "pricing.description": "Testez la démo en direct avec des données d'exemple ou débloquez un accès à vie complet pour vos compteurs réels grâce à un paiement unique.",
-
-            "demo.title": "Démo",
-            "demo.description": "Essayez EMD v2.1 et suivez facilement la consommation électrique de votre domicile avant d'acheter.",
-            "demo.priceNote": "/ aperçu immédiat",
-            "demo.button": "Essayer la démo gratuite",
-            "demo.includes": "Comprend :",
-            "demo.feature1": "Enregistrement des relevés Jour & Nuit (tarif bi-zone)",
-            "demo.feature2": "Calcul automatique de l'écart en kWh par mois",
-            "demo.feature3": "Graphiques de consommation mensuelle de base",
-            "demo.feature4": "Gestion de jusqu'à 1 compteur de débit",
-            "demo.feature5": "Historique des mesures jusqu'à 24 mois",
-
-            "pro.badge": "Version complète • À vie",
-            "pro.title": "Pro",
-            "pro.description": "Contrôle complet de la consommation, détection des anomalies de facturation et rapports PDF pour les particuliers et les professionnels.",
-            "pro.priceNote": "/ paiement unique à vie",
-            "pro.paymentNote": "Paiement sécurisé via Stripe. Aucun frais récurrent.",
-            "pro.button": "Obtenir PRO à vie — 10 €",
-            "pro.includes": "Toutes les fonctionnalités de la démo, plus :",
-            "pro.feature1": "Détection des écarts de facturation et des surfacturations",
-            "pro.feature2": "Graphiques analytiques interactifs (comparaison mensuelle et annuelle)",
-            "pro.feature3": "Prévision de consommation estimée par IA",
-            "pro.feature4": "Export en un clic de rapports PDF et CSV imprimables",
-            "pro.feature5": "Saisie illimitée de kWh et historique illimité",
-            "pro.feature6": "Toutes les futures mises à jour et support technique prioritaire inclus",
-
-            "payment.secure": "Paiement sécurisé avec :",
-
-            "faq.badge": "Centre d'aide & documentation",
-            "faq.title": "Foire aux questions",
-            "faq.description": "Tout ce que vous devez savoir sur EMD, le comptage bi-zone Jour & Nuit, les prévisions de consommation par IA, la vérification des facturations et l'accès PRO à vie.",
-            "faq.q1.title": "Qu'est-ce qu'EMD et comment fonctionne-t-il ?",
-            "faq.q1.answer": "EMD (Electricity Metrics Dashboard) est une application web intelligente de suivi de l'énergie, dotée d'une interface Material épurée. Il vous suffit de saisir vos relevés de compteur mensuels : le système calcule automatiquement vos écarts de consommation en kWh, suit les tendances mensuelles et annuelles et vous aide à garder un contrôle total sur votre consommation d'électricité.",
-            "faq.q2.title": "Prend-il en charge les compteurs bi-zones (Jour & Nuit) ?",
-            "faq.q2.answer": "Oui. La démo gratuite comme la version PRO offrent une prise en charge complète des tarifs bi-zones (Jour & Nuit), en séparant et en calculant automatiquement la consommation en kWh de chaque zone entre deux relevés successifs.",
-            "faq.q3.title": "Comment fonctionne la détection des écarts de facturation et des surfacturations ?",
-            "faq.q3.answer": "Dans la version PRO, EMD compare votre consommation réelle en kWh avec les schémas de consommation attendus et les montants facturés. Vous repérez ainsi facilement et immédiatement les pics inhabituels, les erreurs de facturation estimée ou les surfacturations potentielles de votre fournisseur d'électricité.",
-            "faq.q4.title": "Qu'est-ce que la prévision de consommation estimée par IA ?",
-            "faq.q4.answer": "Disponible dans la formule PRO, le moteur de prévision par IA analyse vos données historiques mensuelles et saisonnières en kWh pour projeter votre consommation d'électricité à venir. Vous pouvez ainsi mieux anticiper et éviter les factures d'électricité inattendues.",
-            "faq.q5.title": "Puis-je exporter mes relevés et analyses en PDF ou en CSV ?",
-            "faq.q5.answer": "Oui. D'un simple clic depuis le tableau de bord PRO, vous pouvez exporter l'intégralité de votre historique de relevés et vos synthèses analytiques en rapports PDF épurés et imprimables, ou en fichiers CSV bruts pour la comptabilité, les déclarations fiscales ou l'archivage personnel.",
-            "faq.q6.title": "Quelle est la différence entre la démo gratuite et la version PRO ?",
-            "faq.q6.answer": "La démo gratuite (0 €) vous permet de tester le comptage Jour & Nuit, le calcul mensuel automatique des kWh, des graphiques de base, 1 compteur de débit et jusqu'à 24 mois d'historique. La version PRO débloque la saisie et l'historique illimités, la détection des écarts de facturation, des graphiques interactifs de comparaison mensuelle et annuelle, les prévisions de consommation par IA, les exports PDF et CSV en un clic, ainsi que toutes les mises à jour futures avec support prioritaire.",
-            "faq.q7.title": "La formule PRO est-elle un abonnement ou un paiement unique ?",
-            "faq.q7.answer": "Il s'agit d'un paiement unique de 10 € pour un accès à vie. Aucun frais mensuel ou annuel n'est récurrent, et toutes les futures mises à jour d'EMD sont incluses sans surcoût.",
-            "faq.q8.title": "Comment les paiements sont-ils traités et mes données sont-elles sécurisées ?",
-            "faq.q8.answer": "Toutes les transactions sont traitées de manière sécurisée via Stripe : nous ne conservons jamais vos coordonnées bancaires. Votre compte et vos données de compteur sont protégés conformément à notre politique de confidentialité et à notre politique de signalement des vulnérabilités.",
-            "faq.cta.title": "Prêt à prendre le contrôle de votre consommation d'électricité ?",
-            "faq.cta.description": "Testez la démo en direct gratuitement ou débloquez l'accès PRO à vie dès aujourd'hui.",
-			
-            "aff.badge": "Programme d’affiliation",
-            "aff.title": "Apportez de nouveaux utilisateurs à EMD et gagnez 5 € pour chaque inscription",
-            "aff.description": "Notre programme de partenariat vous verse 50 % de la valeur de l’application (10 €) pour chaque nouvelle inscription que vous apportez.",
-            "aff.cta1": "Obtenez votre code",
-            "aff.cta2": "Comment ça marche",
-            "aff.figure": "5 €",
-            "aff.figureNote": "par nouvelle inscription",
-            "aff.barPartner": "Vous 5 €",
-            "aff.barRest": "EMD 5 €",
-            "aff.barLegend": "Valeur de l’application : 10 €",
-            "aff.how.title": "Comment ça marche",
-            "aff.how.intro": "Trois étapes simples, une facturation claire et une activation immédiate du compte.",
-            "aff.step1.title": "Devenez partenaire et trouvez un client",
-            "aff.step1.text": "Contactez-nous pour rejoindre le programme partenaire (réservé aux entreprises et indépendants enregistrés). Trouvez un client souhaitant EMD : il vous règle le prix public de 10 € et vous lui délivrez son reçu ou sa facture.",
-            "aff.step2.title": "Payez 5 € et recevez votre code d’activation",
-            "aff.step2.text": "Demandez-nous une licence. Nous émettons une facture B2B de 5 € (via Xolo Go, TVA 0 % autoliquidée pour les numéros de TVA intracommunautaire valides). Dès le paiement effectué, nous vous envoyons un code de réduction unique de 100 %.",
-            "aff.step3.title": "Activez le compte de votre client",
-            "aff.step3.text": "Rendez-vous sur notre page de commande, saisissez les coordonnées de votre client et appliquez votre code unique. Le montant passe à 0 € et le compte EMD de votre client est créé immédiatement.",
-            "aff.calc.title": "Calculez vos gains",
-            "aff.calc.intro": "Déplacez le curseur pour voir combien vous pourriez gagner selon le nombre d’inscriptions.",
-            "aff.calc.label": "Nouvelles inscriptions :",
-            "aff.calc.note": "Gains pour",
-            "aff.calc.note2": "inscriptions à 5 € chacune.",
-            "aff.faq.title": "Questions fréquentes des partenaires",
-            "aff.q0.title": "Qui peut rejoindre le programme d’affiliation ?",
-            "aff.q0.answer": "Les entreprises enregistrées et les travailleurs indépendants disposant d’un numéro fiscal/TVA valide et pouvant émettre une facture ou un reçu de 10 € à leurs clients finaux.",
-            "aff.q1.title": "Qu’est-ce qui compte comme inscription ?",
-            "aff.q1.answer": "Un nouveau compte EMD créé sur notre page de commande à l’aide d’un code d’activation unique de 100 %, délivré après le règlement d’une facture partenaire de 5 €.",
-            "aff.q2.title": "Comment obtenir mon code d’activation ?",
-            "aff.q2.answer": "Contactez-nous avec les informations de votre entreprise (et votre numéro de TVA intracommunautaire, le cas échéant) pour demander une ou plusieurs licences. Dès que la facture de 5 €/licence est réglée, vous recevez vos codes uniques.",
-            "aff.q3.title": "Recevons-nous de l’argent de votre part ?",
-            "aff.q3.answer": "Non. Vous encaissez 10 € directement auprès de votre client, nous réglez 5 € sur facture et conservez les 5 € restants comme bénéfice.",
-            "aff.q4.title": "Puis-je utiliser un code pour mon propre compte ?",
-            "aff.q4.answer": "Non. Les codes partenaires sont strictement réservés à l’inscription de nouveaux clients finaux.",
-            "aff.cta.title": "Commencez aujourd’hui. Contactez-nous pour obtenir votre code.",
-            "aff.cta.button": "Contactez-nous",
-            "links.affiliate": "Programme d’affiliation"
+            "feature.pdf.text": "Exportez l'intégralité de votre historique de relevés dans des rapports PDF épurés et imprimables en un clic."
         },
 
         es: {
+            "meta.title": "EMD | Control de Contador Eléctrico Día y Noche y kWh",
+            "meta.description": "Registre sus lecturas de Día y Noche en 30 segundos. Calcule su consumo en kWh, detecte cobros excesivos y exporte informes PDF.",
+            "meta.keywords": "control contador eléctrico, calculadora kwh día noche, tarifa bihoraria, consumo eléctrico",
+            "nav.login": "Iniciar sesión",
+            "nav.dashboard": "Panel",
             "cookie.title": "Valoramos su privacidad",
             "cookie.text": "Utilizamos cookies de análisis anónimo para mejorar EMD. Las cookies no esenciales solo se activan si las acepta.",
             "cookie.accept": "Aceptar",
             "cookie.reject": "Rechazar",
             "cookie.policy": "Política de cookies",
-            "cookie.settings": "Configuración de cookies",
             "hero.badge": "Monitorización inteligente de energía de doble zona",
             "hero.title": "Controle y analice su consumo eléctrico",
             "hero.description": "Registre sus lecturas mensuales del contador Día y Noche, detecte discrepancias en la facturación y visualice su consumo mensual y anual en kWh en un panel Material claro.",
             "hero.dashboard": "Ir al panel",
-            "hero.demo": "Probar la demo en vivo",
+            "hero.register": "Registro gratuito",
             "hero.signin": "Iniciar sesión en el panel",
             "why.title": "Por qué EMD",
             "why.item1": "Vea lo que realmente consume. Cálculo automático del consumo mensual en kWh, tanto para las lecturas de día como de noche.",
@@ -974,206 +221,151 @@ document.addEventListener('DOMContentLoaded', function () {
             "how.step2": "Vea al instante su consumo en kWh y sus gráficos.",
             "how.step3": "Revise su factura e identifique cualquier discrepancia.",
             "how.step4": "Exporte su informe.",
-
-            "providers.badge": "Compañías eléctricas",
-            "providers.title": "Encuentre la compañía adecuada",
-            "providers.description": "Seleccione una compañía de la lista y complete sus datos para expresar su interés.",
-            "providers.cta": "Encuentre la compañía adecuada",
-
-            "provider.meta.title": "Compañías eléctricas | EMD - Electricity Metrics Dashboard",
-
-            "provider.list.dei": "PPC (ΔΕΗ)",
-            "provider.list.heron": "Heron",
-            "provider.list.protergia": "Protergia",
-            "provider.list.elpedison": "Elpedison",
-            "provider.list.volton": "Volton",
-            "provider.list.other": "Otra compañía",
-
-            "provider.err.provider": "Seleccione una compañía de la lista.",
-            "provider.err.name": "El nombre completo es obligatorio.",
-            "provider.err.email": "Introduzca una dirección de correo electrónico válida.",
-            "provider.err.phone": "El número de teléfono no es válido.",
-
-            "provider.alert.successTitle": "¡Gracias!",
-            "provider.alert.successText": "Su solicitud de interés se ha enviado correctamente. Nos pondremos en contacto con usted en breve.",
-            "provider.alert.fixErrors": "Corrija lo siguiente:",
-            "provider.alert.errorTitle": "Algo salió mal.",
-            "provider.alert.errorText": "Inténtelo de nuevo más tarde.",
-
-            "provider.selector.title": "Seleccionar compañía",
-            "provider.selector.label": "Compañía eléctrica",
-            "provider.selector.placeholder": "-- Seleccione una compañía --",
-            "provider.selector.hint": "El formulario aparecerá una vez seleccione una compañía.",
-
-            "provider.form.title": "Expresar interés por",
-            "provider.form.name": "Nombre completo",
-            "provider.form.email": "Correo electrónico",
-            "provider.form.phone": "Teléfono",
-            "provider.form.area": "Zona / Municipio",
-            "provider.form.consumption": "Consumo mensual medio (kWh)",
-            "provider.form.message": "Mensaje (opcional)",
-            "provider.form.submit": "Enviar",
-
             "footer.rights": "Todos los derechos reservados.",
-            "links.legal": "Aviso legal",
-            "links.privacy": "Política de privacidad",
-            "links.vulnerability": "Política de notificación de vulnerabilidades",
-            "links.cookies": "Política de cookies",
-            "links.product": "Producto",
-            "links.pricing": "Precios",
-            "links.demo": "Demo en vivo",
-            "links.login": "Iniciar sesión",
-            "links.support": "Soporte",
-            "links.faq": "Preguntas frecuentes",
-            "links.contact": "Contacto",
-
             "feature.day.title": "Medición Día y Noche",
             "feature.day.text": "Compatibilidad total con contadores de doble zona y cálculo automático de las diferencias de kWh entre lecturas.",
             "feature.analytics.title": "Análisis interactivo",
             "feature.analytics.text": "Compare su consumo eléctrico mensual y anual con gráficos Material adaptables y promedios.",
             "feature.pdf.title": "Informes PDF instantáneos",
-            "feature.pdf.text": "Exporte todo su historial de lecturas a informes PDF limpios e imprimibles con un solo clic.",
-
-            "pricing.title": "Elija su paquete para EMD v2.1",
-            "pricing.description": "Pruebe la demo en vivo con datos de ejemplo o desbloquee el acceso completo de por vida para sus contadores reales con un único pago.",
-
-            "demo.title": "Demo",
-            "demo.description": "Pruebe EMD v2.1 y supervise fácilmente el consumo eléctrico de su hogar antes de comprar.",
-            "demo.priceNote": "/ vista previa instantánea",
-            "demo.button": "Probar demo gratuita",
-            "demo.includes": "Incluye:",
-            "demo.feature1": "Registro de lecturas Día y Noche (tarifa bihoraria)",
-            "demo.feature2": "Cálculo automático de la diferencia de kWh por mes",
-            "demo.feature3": "Gráficos básicos de consumo mensual",
-            "demo.feature4": "Gestión de hasta 1 contador de flujo",
-            "demo.feature5": "Historial de mediciones de hasta 24 meses",
-
-            "pro.badge": "Versión completa • De por vida",
-            "pro.title": "Pro",
-            "pro.description": "Control completo del consumo, detección de desviaciones en la facturación e informes PDF para particulares y profesionales.",
-            "pro.priceNote": "/ pago único de por vida",
-            "pro.paymentNote": "Pago seguro a través de Stripe. Sin cuotas recurrentes.",
-            "pro.button": "Obtener PRO de por vida — 10 €",
-            "pro.includes": "Todas las funciones de la demo, además de:",
-            "pro.feature1": "Detección de desviaciones en la facturación y cobros excesivos",
-            "pro.feature2": "Gráficos analíticos interactivos (comparación mensual y anual)",
-            "pro.feature3": "Previsión de consumo estimado con IA",
-            "pro.feature4": "Exportación de informes PDF y CSV imprimibles con un clic",
-            "pro.feature5": "Introducción ilimitada de kWh e historial de mediciones",
-            "pro.feature6": "Todas las actualizaciones futuras y soporte técnico prioritario incluidos",
-
-            "payment.secure": "Pago seguro con:",
-
-            "faq.badge": "Centro de ayuda y documentación",
-            "faq.title": "Preguntas frecuentes",
-            "faq.description": "Todo lo que necesita saber sobre EMD, la medición bihoraria Día y Noche, las previsiones de consumo con IA, la comprobación de facturas y el acceso PRO de por vida.",
-            "faq.q1.title": "¿Qué es EMD y cómo funciona?",
-            "faq.q1.answer": "EMD (Electricity Metrics Dashboard) es una aplicación web inteligente de monitorización energética con una interfaz Material limpia. Solo tiene que introducir sus lecturas mensuales del contador y el sistema calcula automáticamente las diferencias de consumo en kWh, sigue las tendencias mensuales y anuales y le ayuda a mantener el control total de su consumo eléctrico.",
-            "faq.q2.title": "¿Admite contadores de doble zona (Día y Noche)?",
-            "faq.q2.answer": "Sí. Tanto la demo gratuita como la versión PRO ofrecen soporte completo para tarifas de doble zona (Día y Noche), separando y calculando automáticamente el consumo en kWh de cada zona entre lecturas consecutivas.",
-            "faq.q3.title": "¿Cómo funciona la detección de desviaciones en la facturación y de cobros excesivos?",
-            "faq.q3.answer": "En la versión PRO, EMD compara el consumo real registrado en kWh con los patrones de consumo esperados y con los importes facturados. Así puede detectar al instante picos inusuales, errores en las facturas estimadas o posibles cobros excesivos de su compañía eléctrica.",
-            "faq.q4.title": "¿Qué es la previsión de consumo estimado con IA?",
-            "faq.q4.answer": "Disponible en el plan PRO, el motor de previsión con IA analiza sus datos históricos de kWh mensuales y estacionales para proyectar su consumo eléctrico futuro, lo que le ayuda a planificar con antelación y evitar facturas de luz sorprendentes.",
-            "faq.q5.title": "¿Puedo exportar mis lecturas y análisis a PDF o CSV?",
-            "faq.q5.answer": "Sí. Con un solo clic en el panel PRO puede exportar su historial completo de lecturas y sus resúmenes analíticos en informes PDF limpios e imprimibles, o en archivos CSV para contabilidad, declaraciones fiscales o archivo personal.",
-            "faq.q6.title": "¿Cuál es la diferencia entre la demo gratuita y la versión PRO?",
-            "faq.q6.answer": "La demo gratuita (0 €) le permite probar la medición Día y Noche, el cálculo automático mensual de kWh, gráficos básicos, 1 contador de flujo y hasta 24 meses de historial. La versión PRO desbloquea entradas de kWh e historial ilimitados, la detección de desviaciones en la facturación, gráficos interactivos de comparación mensual y anual, previsiones de consumo con IA, exportaciones PDF y CSV con un clic y todas las actualizaciones futuras con soporte prioritario.",
-            "faq.q7.title": "¿El plan PRO es una suscripción o un pago único?",
-            "faq.q7.answer": "Es un único pago de 10 € para acceso de por vida. No hay cuotas mensuales ni anuales, y todas las futuras actualizaciones de EMD están incluidas sin coste adicional.",
-            "faq.q8.title": "¿Cómo se procesan los pagos y están seguros mis datos?",
-            "faq.q8.answer": "Todas las transacciones se procesan de forma segura a través de Stripe; nunca almacenamos los datos de su tarjeta de crédito. Su cuenta y los datos de sus contadores están protegidos de acuerdo con nuestra política de privacidad y nuestra política de notificación de vulnerabilidades.",
-            "faq.cta.title": "¿Listo para tomar el control de su consumo eléctrico?",
-            "faq.cta.description": "Pruebe la demo en vivo gratis o desbloquee el acceso PRO de por vida hoy mismo.",
-			
-            "aff.badge": "Programa de afiliados",
-            "aff.title": "Traiga nuevos usuarios a EMD y gane 5 € por cada registro",
-            "aff.description": "Nuestro programa de socios le paga el 50 % del valor de la aplicación (10 €) por cada nuevo registro que traiga.",
-            "aff.cta1": "Obtenga su código",
-            "aff.cta2": "Cómo funciona",
-            "aff.figure": "5 €",
-            "aff.figureNote": "por cada nuevo registro",
-            "aff.barPartner": "Usted 5 €",
-            "aff.barRest": "EMD 5 €",
-            "aff.barLegend": "Valor de la aplicación: 10 €",
-            "aff.how.title": "Cómo funciona",
-            "aff.how.intro": "Tres sencillos pasos, facturación clara y activación inmediata de la cuenta.",
-            "aff.step1.title": "Hágase socio y encuentre un cliente",
-            "aff.step1.text": "Contáctenos para unirse al programa de socios (disponible para empresas y autónomos registrados). Encuentre un cliente que quiera EMD: le paga el precio íntegro de 10 € y usted le emite su recibo o factura.",
-            "aff.step2.title": "Pague 5 € y obtenga su código de activación",
-            "aff.step2.text": "Solicítenos una licencia. Emitimos una factura B2B de 5 € (a través de Xolo Go, 0 % de IVA por inversión del sujeto pasivo para números de IVA intracomunitario válidos). Una vez pagada, le enviamos un código único de descuento del 100 %.",
-            "aff.step3.title": "Active la cuenta de su cliente",
-            "aff.step3.text": "Vaya a nuestra página de pago, introduzca los datos de su cliente y aplique su código único. El total baja a 0 € y la cuenta de EMD de su cliente se crea al instante.",
-            "aff.calc.title": "Calcule sus ganancias",
-            "aff.calc.intro": "Mueva el control deslizante para ver lo que podría ganar con distintos números de registros.",
-            "aff.calc.label": "Nuevos registros:",
-            "aff.calc.note": "Ganancias de",
-            "aff.calc.note2": "registros a 5 € cada uno.",
-            "aff.faq.title": "Preguntas frecuentes para socios",
-            "aff.q0.title": "¿Quién puede unirse al Programa de afiliados?",
-            "aff.q0.answer": "Empresas registradas y autónomos con un NIF/IVA válido que puedan emitir una factura o recibo de 10 € a sus clientes finales.",
-            "aff.q1.title": "¿Qué cuenta como registro?",
-            "aff.q1.answer": "Una nueva cuenta de EMD creada en nuestra página de pago mediante un código de activación único del 100 %, emitido tras el pago de una factura de socio de 5 €.",
-            "aff.q2.title": "¿Cómo obtengo mi código de activación?",
-            "aff.q2.answer": "Contáctenos con los datos de su empresa (y su número de IVA intracomunitario, si corresponde) para solicitar una o más licencias. En cuanto se liquide la factura de 5 €/licencia, recibirá sus códigos únicos.",
-            "aff.q3.title": "¿Recibo dinero de ustedes?",
-            "aff.q3.answer": "No. Usted cobra 10 € directamente a su cliente, nos paga 5 € mediante factura y se queda con los 5 € restantes como beneficio.",
-            "aff.q4.title": "¿Puedo usar un código para mi propia cuenta?",
-            "aff.q4.answer": "No. Los códigos de socio son estrictamente para registrar nuevos clientes finales.",
-            "aff.cta.title": "Empiece hoy. Contáctenos para obtener su código.",
-            "aff.cta.button": "Contáctenos",
-            "links.affiliate": "Programa de afiliados"
+            "feature.pdf.text": "Exporte todo su historial de lecturas a informes PDF limpios e imprimibles con un solo clic."
         }
-
     };
 
-    const languageSelect = document.getElementById('languageSelect');
+    const BASE_URL = 'https://hauhet.app';
+    const STORAGE_KEY = 'emd-lang';
+    const OG_LOCALES = { en: 'en_US', el: 'el_GR', de: 'de_DE', he: 'he_IL', fr: 'fr_FR', es: 'es_ES' };
 
-    // 1. Έλεγχος αν υπάρχει ?lang= στο URL
-    const urlParams = new URLSearchParams(window.location.search);
-    const urlLang = urlParams.get('lang');
+    const PAGE = (document.body && document.body.dataset.page) || 'home';
+    const PAGE_FILES = { home: '', faq: 'faq.php', aff: 'affiliate.php', provider: 'provider.php' };
+    const META_PREFIX = (PAGE === 'home') ? 'meta' : PAGE + '.meta';
 
-    // 2. Προτεραιότητα: URL -> localStorage -> προεπιλογή ('en')
-    let currentLang = (urlLang && translations[urlLang])
-        ? urlLang
-        : (localStorage.getItem('emd-lang') || 'en');
+    function isSupported(lang) {
+        return Object.prototype.hasOwnProperty.call(translations, lang);
+    }
+
+    function t(lang, key) {
+        const dict = translations[lang] || {};
+        return dict[key] !== undefined ? dict[key] : translations.en[key];
+    }
+
+    function pageUrlFor(lang) {
+        const file = PAGE_FILES[PAGE] || '';
+        const base = file ? BASE_URL + '/' + file : BASE_URL;
+        return lang === 'en' ? base : base + '?lang=' + encodeURIComponent(lang);
+    }
+
+    function setMetaTag(attrName, attrValue, content) {
+        if (!content) return;
+        let tag = document.querySelector('meta[' + attrName + '="' + attrValue + '"]');
+        if (!tag) {
+            tag = document.createElement('meta');
+            tag.setAttribute(attrName, attrValue);
+            document.head.appendChild(tag);
+        }
+        tag.setAttribute('content', content);
+    }
+
+    function updateJsonLd(lang) {
+        const schema = {
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareApplication',
+            'name': t(lang, 'meta.title'),
+            'applicationCategory': 'UtilitiesApplication',
+            'operatingSystem': 'Web',
+            'url': pageUrlFor(lang),
+            'inLanguage': lang,
+            'description': t(lang, 'meta.description'),
+            'author': { '@type': 'Organization', 'name': 'HauHet', 'url': 'https://hauhet.app/' },
+            'isAccessibleForFree': true
+        };
+
+        let script = document.getElementById('dynamic-json-ld');
+        if (!script) {
+            script = document.createElement('script');
+            script.id = 'dynamic-json-ld';
+            script.type = 'application/ld+json';
+            document.head.appendChild(script);
+        }
+        script.textContent = JSON.stringify(schema);
+    }
 
     function applyLanguage(lang) {
-        if (!translations[lang]) {
-            lang = 'en';
-        }
+        if (!isSupported(lang)) lang = 'en';
 
+        // 1. Page text
         document.querySelectorAll('[data-i18n]').forEach(function (element) {
-            const key = element.dataset.i18n;
-            const text = translations[lang][key];
-
-            if (text !== undefined) {
-                element.textContent = text;
-            }
+            const text = t(lang, element.dataset.i18n);
+            if (text !== undefined) element.textContent = text;
         });
 
-        // Ορισμός γλώσσας και κατεύθυνσης (RTL για Εβραϊκά)
+        // 2. Title, meta tags, Open Graph and Twitter cards
+        const title = t(lang, META_PREFIX + '.title');
+        const desc = t(lang, META_PREFIX + '.description');
+        const keywords = t(lang, META_PREFIX + '.keywords');
+        const pageUrl = pageUrlFor(lang);
+
+        if (title) document.title = title;
+        setMetaTag('name', 'description', desc);
+        setMetaTag('name', 'keywords', keywords);
+
+        setMetaTag('property', 'og:title', title);
+        setMetaTag('property', 'og:description', desc);
+        setMetaTag('property', 'og:url', pageUrl);
+        setMetaTag('property', 'og:locale', OG_LOCALES[lang]);
+
+        setMetaTag('name', 'twitter:title', title);
+        setMetaTag('name', 'twitter:description', desc);
+
+        // 3. Canonical link
+        const canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) canonical.setAttribute('href', pageUrl);
+
+        // 4. Structured data (home page only)
+        if (PAGE === 'home') updateJsonLd(lang);
+
+        // 5. Document language and direction (RTL for Hebrew)
         document.documentElement.lang = lang;
         document.documentElement.dir = (lang === 'he') ? 'rtl' : 'ltr';
 
-        if (languageSelect) {
-            languageSelect.value = lang;
-        }
-        
-        localStorage.setItem('emd-lang', lang);
+        // 6. Update internal links (?lang=...)
+        document.querySelectorAll('a[href^="register.php"], a[href^="login.php"], a[href^="index.php"]').forEach(function (link) {
+            const url = new URL(link.getAttribute('href'), window.location.origin);
+            if (lang === 'en') {
+                url.searchParams.delete('lang');
+            } else {
+                url.searchParams.set('lang', lang);
+            }
+            link.setAttribute('href', url.pathname.replace(/^\//, '') + url.search);
+        });
+
+        const languageSelect = document.getElementById('languageSelect');
+        if (languageSelect) languageSelect.value = lang;
+
+        try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage unavailable */ }
     }
 
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    let savedLang = null;
+    try { savedLang = localStorage.getItem(STORAGE_KEY); } catch (e) { /* storage unavailable */ }
+
+    const initialLang = (urlLang && isSupported(urlLang)) ? urlLang
+        : (savedLang && isSupported(savedLang)) ? savedLang
+        : 'en';
+
+    const languageSelect = document.getElementById('languageSelect');
     if (languageSelect) {
         languageSelect.addEventListener('change', function () {
-            const selectedLang = this.value;
-            applyLanguage(selectedLang);
+            applyLanguage(this.value);
 
-            // Ενημέρωση και του URL χωρίς reload της σελίδας
-            const url = new URL(window.location);
-            url.searchParams.set('lang', selectedLang);
+            const url = new URL(window.location.href);
+            if (this.value === 'en') {
+                url.searchParams.delete('lang');
+            } else {
+                url.searchParams.set('lang', this.value);
+            }
             window.history.replaceState({}, '', url);
         });
     }
 
-    applyLanguage(currentLang);
+    applyLanguage(initialLang);
 });
