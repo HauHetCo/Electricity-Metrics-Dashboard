@@ -11,7 +11,7 @@ Register your monthly Day & Night meter readings, detect billing discrepancies, 
 
 # Beta Tester
 Do you want to be among the first to try the application, become a beta tester!
-please <a href="https://hauhet.co/contact/" rel="noopener">contact us.</a>
+please <a href="https://hauhet.co/" rel="noopener">contact us.</a>
 
 # Demo
 Try EMD v2.1 and easily monitor your home's electricity consumption before you buy.
