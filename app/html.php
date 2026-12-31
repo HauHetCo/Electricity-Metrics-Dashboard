@@ -8,7 +8,13 @@ return in_array("gzip",$accept);
 }
 function MinifyHTML($HtmlOutput)
 {
-return preg_replace("/\s+/"," ",$HtmlOutput);
+// τα script, textarea και pre μένουν όπως είναι (οι αλλαγές γραμμής μετράνε)
+$parts = preg_split('#(<script\b.*?</script>|<textarea\b.*?</textarea>|<pre\b.*?</pre>)#is', $HtmlOutput, -1, PREG_SPLIT_DELIM_CAPTURE);
+if ($parts === false) return $HtmlOutput;
+foreach ($parts as $i => $part) {
+if ($i % 2 === 0) $parts[$i] = preg_replace("/\s+/"," ",$part);
+}
+return implode("", $parts);
 }
 function CompressPage($HtmlOutput)
 {
